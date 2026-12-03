@@ -88,6 +88,7 @@
 <nav class="browseTabs" aria-label="WishPort browsing modes">
 <button class="browseTab active" data-tab="database" aria-selected="true">🔎 Database</button>
 <button class="browseTab" data-tab="collections" aria-selected="false">🧺 Collections</button>
+<button class="browseTab" data-tab="lawnKits" aria-selected="false">🌱 Villager Lawn Kits</button>
 <button class="browseTab" data-tab="themes" aria-selected="false">🌿 Island Themes</button>
 <button class="browseTab" data-tab="plots" aria-selected="false">🏡 Starter Plots</button>
 <button class="browseTab" data-tab="villagers" aria-selected="false">🏡 Villagers</button>
@@ -166,6 +167,18 @@
 <input class="search" type="search" id="collectionSearch" placeholder="🔎 Search collections…" aria-label="Search collections">
 <div class="collectionGrid" id="collectionsGrid"></div>
 </section>
+<section id="lawnKitsPanel" class="browsePanel" hidden>
+<div class="sectionIntro"><h2>🌱 Villager Lawn Kits</h2><p>Find yard furniture and decorations for your villager.</p></div>
+<input class="search" type="search" id="lawnKitSearch" placeholder="Search by villager name…" aria-label="Search lawn kits by villager">
+<select class="search" id="lawnKitSpecies" aria-label="Filter lawn kits by species"></select>
+<p class="hint" id="lawnKitCount" role="status"></p>
+<div class="collectionGrid" id="lawnKitsGrid"></div>
+<div id="lawnKitPageNav" hidden>
+<button type="button" class="secondary" id="lawnKitPrev">Previous</button>
+<span id="lawnKitPageInfo"></span>
+<button type="button" class="secondary" id="lawnKitNext">Next</button>
+</div>
+</section>
 <section id="themesPanel" class="browsePanel" hidden>
 <div class="sectionIntro"><h2>🌿 Island Themes</h2><p>Choose a theme to browse its items and build your order.</p></div>
 <input class="search" type="search" id="islandThemeSearch" placeholder="🔎 Search island themes…" aria-label="Search island themes">
@@ -211,7 +224,7 @@
 <script src="catalog-reference.js?v=20261113"></script>
 <script src="nookmart-collections.js?v=local-covers-1"></script>
 <script src="collection-expansion.js?v=20261203-cover-paths"></script>
-<script src="app-wishport-20261113.js?v=20261203-item-thumbnails"></script>
+<script src="app-wishport-20261113.js?v=20261203-lawn-kits"></script>
 <style>
   button { touch-action: manipulation; }
   @media (pointer: coarse) {

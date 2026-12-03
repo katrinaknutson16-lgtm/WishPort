@@ -438,7 +438,7 @@ function activateTab(tab){
   $('resetFilters').click();
  }
  const panel = enteringEvents ? 'database' : tab;
-if(tab==='plots')plotForms.forEach(refreshPlotItems);if(tab==='database'&&filtered.length)render();tabs.forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});['database','collections','themes','categories','villagers','plots'].forEach(name=>$(name+'Panel').hidden=name!==panel);}
+if(tab==='plots')plotForms.forEach(refreshPlotItems);if(tab==='database'&&filtered.length)render();tabs.forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});['database','collections','themes','lawnKits','categories','villagers','plots'].forEach(name=>$(name+'Panel').hidden=name!==panel);}
 tabs.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
 const catCounts=new Map();items.forEach(x=>catCounts.set(categoryFor(x),(catCounts.get(categoryFor(x))||0)+1));
 $('categoryGrid').innerHTML=[...catCounts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([c,n])=>`<button class="categoryTile" data-cat="${esc(c)}"><span class="categorySymbol" aria-hidden="true">${esc(c.slice(0,1).toUpperCase())}</span><span class="categoryLabel">${esc(c)}</span><span class="categoryCount">${n.toLocaleString()} items</span></button>`).join('');
@@ -487,14 +487,63 @@ const importedCollections=(window.WISHPORT_IMPORTED_COLLECTIONS||[]).map((collec
 });
 collections.push(...importedCollections);
 
+const villagers=window.WISHPORT_VILLAGERS||[];
+const villagerById=new Map(villagers.map(v=>[v.id,v]));
+const normalizeLawnName=name=>name.normalize('NFC').replace(/[’‘]/g,"'").toLowerCase();
+const villagerByName=new Map(villagers.map(v=>[normalizeLawnName(v.name),v]));
+const lawnKitVillagers=new Map();
+for(const collection of collections){
+ const nameMatch=/^(.+?)(?:['’]s?) Lawn Kit$/i.exec(collection.name);
+ if(collection.villagerId||nameMatch){
+  const name=normalizeLawnName(nameMatch?.[1]||'');
+  const villager=villagerById.get(collection.villagerId)||villagerByName.get(name==='boot'?'boots':name);
+  if(name==='boot'&&villager)collection.name='Boots’ Lawn Kit';
+  lawnKitVillagers.set(collection.id,villager);
+ }
+}
+
 function coverMarkup(c){
  if(c.group) return '<div class="themeCover">'+c.coverItems.map(x=>`<img src="${esc(imageURL(x.image))}" data-original="${esc(x.image)}" onerror="window.wishportImageError(this)" alt="${esc(x.name)}" loading="lazy">`).join('')+'</div>';
  return `<div class="collectionCover realRoomCover"><img src="${esc(c.cover)}" loading="lazy" alt="${esc(c.name)} collection preview">${c.source?"":'<span class="roomPreviewBadge">ACTUAL ACNH ROOM</span>'}</div>`;}
+function renderCollectionCards(found,emptyMessage){
+ return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':'View room'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?"View orders":"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
+}
+
 function renderCollections(themes){
  const q=$(themes?'islandThemeSearch':'collectionSearch').value.trim().toLowerCase();
- const found=collections.filter(x=>Boolean(x.group)===themes && (x.name+' '+(x.group||'')).toLowerCase().includes(q));
- $(themes?'themesGrid':'collectionsGrid').innerHTML=found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':'View room'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?"View orders":"Add collection"}</button>`}</div></article>`).join(''):'<p class="empty">No matching collections.</p>';
+ const found=collections.filter(x=>Boolean(x.group)===themes&&!lawnKitVillagers.has(x.id)&&(x.name+' '+(x.group||'')).toLowerCase().includes(q));
+ $(themes?'themesGrid':'collectionsGrid').innerHTML=renderCollectionCards(found,'No matching collections.');
 }
+
+const lawnKits=collections.filter(x=>lawnKitVillagers.has(x.id)).sort((a,b)=>{
+ const aName=lawnKitVillagers.get(a.id)?.name||a.name;
+ const bName=lawnKitVillagers.get(b.id)?.name||b.name;
+ return aName.localeCompare(bName,undefined,{sensitivity:'base'});
+});
+const lawnSpecies=$('lawnKitSpecies');
+const kitSpecies=[...new Set([...lawnKitVillagers.values()].map(v=>v?.species).filter(Boolean))].sort();
+lawnSpecies.innerHTML='<option value="">All species</option>'+kitSpecies.map(species=>`<option value="${esc(species)}">${esc(species)}</option>`).join('');
+const lawnPageSize=24;
+let lawnPage=0;
+function renderLawnKits(){
+ const query=normalizeLawnName($('lawnKitSearch').value.trim());
+ const found=lawnKits.filter(kit=>{
+  const villager=lawnKitVillagers.get(kit.id);
+  return (!lawnSpecies.value||villager?.species===lawnSpecies.value)&&
+   (normalizeLawnName(kit.name).includes(query)||normalizeLawnName(villager?.name||'').includes(query));
+ });
+ const pages=Math.max(1,Math.ceil(found.length/lawnPageSize));
+ lawnPage=Math.min(lawnPage,pages-1);
+ $('lawnKitsGrid').innerHTML=renderCollectionCards(found.slice(lawnPage*lawnPageSize,(lawnPage+1)*lawnPageSize),'No matching lawn kits.');
+ $('lawnKitCount').textContent=found.length+' '+(found.length===1?'kit':'kits');
+ $('lawnKitPageNav').hidden=pages<=1;
+ $('lawnKitPageInfo').textContent='Page '+(lawnPage+1)+' of '+pages;
+ $('lawnKitPrev').disabled=lawnPage===0;
+ $('lawnKitNext').disabled=lawnPage+1>=pages;
+}
+$('lawnKitSearch').oninput=lawnSpecies.onchange=()=>{lawnPage=0;renderLawnKits();};
+$('lawnKitPrev').onclick=()=>{if(lawnPage>0){lawnPage--;renderLawnKits();}};
+$('lawnKitNext').onclick=()=>{if(!$('lawnKitNext').disabled){lawnPage++;renderLawnKits();}};
 let selectedCollection=null;
 function addPreset(c){
  if(!c||!c.items.length||c.items.length>40)return;
@@ -507,7 +556,7 @@ function addPreset(c){
  pocket=c.items.map(x=>({name:x.name,category:x.category,hex:x.hex,variation:x.variation||'',pattern:x.pattern||'',orderType:x.orderType,recipeId:x.recipeId}));
  savePocket();hide('collectionModal');cart();show('cartModal');
 }
-$('themesGrid').onclick=$('collectionsGrid').onclick=e=>{
+$('lawnKitsGrid').onclick=$('themesGrid').onclick=$('collectionsGrid').onclick=e=>{
  const add=e.target.closest('[data-add-collection]');if(add){
   const collection=collections[+add.dataset.addCollection];
   if(!collection.source||collection.items.length<=40){addPreset(collection);return;}
@@ -576,9 +625,9 @@ $('addCollection').onclick=()=>addPreset(selectedCollection);
 $('collectionModal').addEventListener('click',e=>{if(e.target===$('collectionModal'))hide('collectionModal')});
 renderCollections(false);
 renderCollections(true);
+renderLawnKits();
 
 // Dream villager browser: actual ACNH villagers and their internal IDs, not invented names.
-const villagers=window.WISHPORT_VILLAGERS||[];
 const saveVillager=()=>{try{localStorage.setItem('wishport_villager',JSON.stringify(chosenVillager))}catch(e){}};
 let filteredVillagers=[],villagerPage=0;
 const species=[...new Set(villagers.map(v=>v.species).filter(Boolean))].sort();
