@@ -197,9 +197,27 @@ function wishportQuantityNotice(item,previousCount,addedCount){
 
 function refreshPocketCardUI(){render();$('qty').textContent=pocket.length}
 function render(){const limit=pageSize,max=Math.max(1,Math.ceil(filtered.length/limit));page=Math.min(page,max-1);$('summary').textContent=filtered.length.toLocaleString()+' matching listings · '+items.length.toLocaleString()+' variation listings ('+catalogNameCount.toLocaleString()+' item names)';$('currentPage').textContent='Page '+(page+1)+' of '+max;const slice=filtered.slice(page*limit,(page+1)*limit);$('grid').innerHTML=slice.length?slice.map((x,i)=>{let key=x.name+'|'+x.category,on=fav.has(key),count=selectedCardCount(x),selected=count>0;return `<article class="item ${selected?'wishSelected':''}"><div class="art picture" role="img" aria-label="${esc(x.name)} item picture">${x.image?`<img src="${esc(imageURL(x.image))}" data-original="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy" decoding="async" onerror="window.wishportImageError(this)"/>`: `<span class="noPhotoLabel">Image unavailable</span>`}${selected?`<span class="wishAddedBadge">✓ ADDED</span><div class="wishQtyOverlay"><button type="button" data-selected-minus="${i}" aria-label="Remove one ${esc(x.name)}">−</button><output aria-label="Selected quantity">${count}</output><button type="button" data-selected-plus="${i}" aria-label="Add another ${esc(x.name)}" ${pocket.length>=40?'disabled':''}>+</button></div>`:''}</div><h3>${esc(x.name)}</h3>${x.variationLabel?`<div class="variationCaption">${esc(x.variationLabel)}</div>`:''}<details class="itemDetails"><summary>Item details</summary><div class="meta">${esc(categoryFor(x))} · ID: ${esc(x.displayCode)}${x.version?.startsWith('3.')?' · <span class="version">✨ 3.0</span>':''}${$('showVariants').checked&&x.variants?.length?' · '+x.variants.slice(0,3).map(esc).join(', ')+(x.variants.length>3?'…':''):''}${isDIY(x)?(x.recipeStatus==='blocked'?' · ⛔ Unavailable':' · 📜 DIY card (verify with bot)'):''}</div></details>${stackSize(x)&&!selected?`<div class="stackPicker"><span class="stackHint">Full stacks · ${stackSize(x)} per slot</span><div class="stackStepper"><button type="button" data-stack-minus="${i}" aria-label="Fewer stacks of ${esc(x.name)}" ${selectedStacks(x)===1?'disabled':''}>−</button><output aria-label="Number of stacks">${selectedStacks(x)}</output><button type="button" data-stack-plus="${i}" aria-label="More stacks of ${esc(x.name)}" ${selectedStacks(x)>=40?'disabled':''}>+</button><small>${selectedStacks(x)*stackSize(x)} pieces · ${selectedStacks(x)} slots</small></div></div>`:''}<div class="bottom"><button class="add" data-add="${i}" ${selected?'hidden':''} ${x.recipeStatus==='blocked'||x.variantOrderSafe===false?'disabled title="This listing requires verified metadata before ordering"':''}>${x.recipeStatus==='blocked'||x.variantOrderSafe===false?'Preview only':'+ Add'}</button>${!x.variationLabel&&(x.variants?.length||x.patterns?.length)?`<button class="options" data-options="${i}" aria-label="Choose variation for ${esc(x.name)}">Options</button>`:""}<button class="fav ${on?'on':''}" data-fav="${i}" aria-label="Favorite ${esc(x.name)}">${on?'♥':'♡'}</button></div></article>`}).join(''):'<div class="empty">No matching items. Try a different search.</div>';$('pages').innerHTML=filtered.length>pageSize?`<button class="secondary" id="first" ${page===0?'disabled':''} aria-label="First page">«</button><button class="secondary" id="prev" ${page===0?'disabled':''} aria-label="Previous page">‹</button><span class="status">${page+1} / ${max}</span><button class="secondary" id="next" ${page+1>=max?'disabled':''} aria-label="Next page">›</button><button class="secondary" id="last" ${page+1>=max?'disabled':''} aria-label="Last page">»</button>`:'';$('pagesTop').innerHTML=$('pages').innerHTML.replace(/id="(first|prev|next|last)"/g,(_,id)=>'id="'+id+'Top"');
-const bindTop=(id,toPage)=>{const b=$(id+'Top');if(b)b.onclick=()=>{page=toPage();render();$('pagesTop').scrollIntoView({block:'start'})}};
-bindTop('first',()=>0);bindTop('prev',()=>Math.max(0,page-1));bindTop('next',()=>Math.min(max-1,page+1));bindTop('last',()=>max-1);
-const first=$('first'),last=$('last');if(first)first.onclick=()=>{page=0;render();$('search').scrollIntoView({block:'start'})};if(last)last.onclick=()=>{page=Math.max(0,Math.ceil(filtered.length/pageSize)-1);render();$('search').scrollIntoView({block:'start'})};$('jumpPage').max=max;$('jumpPage').value=page+1;const prev=$('prev'),next=$('next');if(prev)prev.onclick=()=>{page--;render();$('search').scrollIntoView({block:'start'})};if(next)next.onclick=()=>{page++;render();$('search').scrollIntoView({block:'start'})}}
+for(const suffix of ['', 'Top']){
+ for(const [id, toPage] of [['first',()=>0],['prev',()=>page-1],['next',()=>page+1],['last',()=>max-1]]){
+  const button=$(id+suffix);
+  if(button)button.onclick=()=>renderAtPageControl(button,()=>{
+   page=toPage();
+   render();
+  });
+ }
+}
+$('jumpPage').max=max;
+$('jumpPage').value=page+1;
+}
+function renderAtPageControl(button, update){
+ const controls=button.parentElement;
+ const top=controls.getBoundingClientRect().top;
+ const restoreFocus=document.activeElement===button;
+ update();
+ const nextButton=$(button.id);
+ if(restoreFocus && nextButton && !nextButton.disabled)nextButton.focus({preventScroll:true});
+ window.scrollBy({top:controls.getBoundingClientRect().top-top,behavior:'instant'});
+}
 $('grid').onclick=e=>{const selectedButton=e.target.closest('[data-selected-plus],[data-selected-minus]');
  if(selectedButton){
   const ix=Number(selectedButton.dataset.selectedPlus??selectedButton.dataset.selectedMinus);
@@ -240,8 +258,33 @@ $('confirmAdd').onclick=()=>{const qty=stackSize(chosen)?Number($('modalStackCou
  const exactVariantCode=chosen.variantHex?.[variation+'|'+pattern]||chosen.variantHex?.[variation+'|']||matchedListing?.hex||'';
  if((variation||pattern)&&!exactVariantCode){alert('This color or pattern has no verified order code in the catalog. Please select its separate item listing or choose another variation. WishPort will not substitute the default color.');return;}
  const hex=isDIY(chosen)?orderCode(chosen):((variation||pattern)?exactVariantCode:chosen.hex||'');if(!validItemCode({...chosen,hex,orderHex:hex})){alert('This item does not have a valid order code.');return;}for(let k=0;k<qty;k++)pocket.push({name:chosen.name,category:chosen.category,variation,pattern,hex,orderType:chosen.orderType,recipeId:chosen.recipeId,stackSize:stackSize(chosen)||undefined});$('qty').textContent=pocket.length;if($('explorerCartCount'))$('explorerCartCount').textContent=pocket.length+' / 40';savePocket();hide('modal');};show('modal')}
-function show(id){if(id==='cartModal'){const cart=$('cartModal');cart.hidden=false;document.querySelector('main').hidden=true;document.querySelector('.dock').hidden=true;window.scrollTo(0,0);return;}$(id).classList.add('show')}
-function hide(id){if(id==='cartModal'){const cart=$('cartModal');cart.hidden=true;document.querySelector('main').hidden=false;document.querySelector('.dock').hidden=false;return;}$(id).classList.remove('show')};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));['modal','cartModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hide(id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){hide('modal');hide('cartModal')}});
+let browseScrollY=0;
+function show(id){
+ if(id==='cartModal'){
+  const cart=$(id);
+  if(!cart.hidden)return;
+  browseScrollY=window.scrollY;
+  cart.hidden=false;
+  document.querySelector('main').hidden=true;
+  document.querySelector('.dock').hidden=true;
+  window.scrollTo({top:0,behavior:'instant'});
+  return;
+ }
+ $(id).classList.add('show');
+}
+function hide(id){
+ if(id==='cartModal'){
+  const cart=$(id);
+  if(cart.hidden)return;
+  cart.hidden=true;
+  document.querySelector('main').hidden=false;
+  document.querySelector('.dock').hidden=false;
+  render();
+  window.scrollTo({top:browseScrollY,behavior:'instant'});
+  return;
+ }
+ $(id).classList.remove('show');
+};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.dataset.close));['modal','cartModal'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hide(id)}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){hide('modal');hide('cartModal')}});
 const savePocket=()=>{try{localStorage.setItem('wishport_pocket',JSON.stringify(pocket))}catch(e){}};
 const lookupItem=x=>items.find(it=>orderCode(it)===x.hex&&it.name===x.name&&it.category===x.category)||legacyItems.find(it=>it.name===x.name&&(it.category===x.category||!x.category)&&(!x.variation||it.variationPreset===x.variation)&&(!x.pattern||it.patternPreset===x.pattern))||items.find(it=>it.name===x.name&&(it.category===x.category||!x.category));
 const codeFor=x=>{const own=String(x?.hex||'').toUpperCase();if(x?.stackSize===10 && /^0CC[C-F]$|^0CD0$/.test(own))return '000000090000'+own;if(supportedItemCode(x,own))return own;const entry=lookupItem(x);const v=x?.variation||'',p=x?.pattern||'';if(isDIY(entry||x))return String(entry?.orderHex||'').toUpperCase();if(v||p){const verified=entry?.variantHex?.[v+'|'+p]||entry?.variantHex?.[v+'|']||'';return /^(?:[0-9A-F]{4}|[0-9A-F]{16})$/i.test(verified)?String(verified).toUpperCase():'';}return String(entry?.hex||'').toUpperCase();};
@@ -298,7 +341,7 @@ const cmd=()=>{const codes=makeCodes();if(!codes)return '';return codes.length?(
 $('remainingOptions').onchange=e=>{if(!e.target.matches('input[name="fill"]'))return;fillMode=e.target.value;cart();};
 function cart(){ $('cartVillager').innerHTML=chosenVillager?`<div class="villagerCartRow">🏡 <strong>${esc(chosenVillager.name)}</strong> <span>villager:${esc(chosenVillager.id)}</span><button class="remove" id="removeVillager">Remove</button></div>`:'<p class="hint">No villager selected. Use the Villagers tab to add one.</p>';const rv=$('removeVillager');if(rv)rv.onclick=()=>{chosenVillager=null;saveVillager();cart();renderSelectedVillager();renderVillagers()}; $('slots').innerHTML=Array.from({length:40},(_,i)=>{const fillIcon={nmt:'🎫',crowns:'👑',bells:'💰'}[fillMode];return `<div class="slot ${pocket[i]?'filled':fillIcon?'filled filler':''}" title="${pocket[i]?esc(pocket[i].name):fillIcon?'Auto-filled slot '+(i+1):'Empty slot '+(i+1)}">${pocket[i]?'🎁':fillIcon||i+1}</div>`}).join('');$('cartCount').textContent='Pocket slots '+pocket.length+'/40';$('cartProgressBar').style.width=(pocket.length/40*100)+'%';$('villagerCount').textContent='Villager requested '+(chosenVillager?1:0)+'/1';
  const groups=[];const groupMap=new Map();pocket.forEach(x=>{const key=cartGroupKey(x);let g=groupMap.get(key);if(!g){g={x,count:0,key};groups.push(g);groupMap.set(key,g)}g.count++});
- $('cartList').innerHTML=groups.length?groups.map((g,i)=>{const x=g.x;const source=lookupItem(x);const img=source?.images?.[(x.variation||'')+'|'+(x.pattern||'')]||source?.images?.[(x.variation||'')+'|']||source?.image;const picture=img?`<img loading="lazy" alt="${esc(x.name)}" src="${esc(imageURL(img))}" onerror="window.wishportImageError(this)">`:'<span>Image unavailable</span>';return `<article class="requestedCard"><div class="requestedTop"><div class="requestedPicture">${picture}</div><div class="requestedDetails"><h4>${esc(x.name)}</h4><p>#${esc(codeFor(x))}</p>${x.variation||x.pattern?`<small>${esc([x.variation,x.pattern].filter(Boolean).join(' · '))}</small>`:''}${x.stackSize?`<small>${x.stackSize} per stack · ${g.count*x.stackSize} total</small>`:''}</div></div><div class="requestedControls"><div class="quantityStepper"><button type="button" data-cart-minus="${i}" aria-label="Decrease ${esc(x.name)}">−</button><output aria-label="Quantity">${g.count}</output><button type="button" data-cart-plus="${i}" aria-label="Increase ${esc(x.name)}" ${pocket.length>=40?'disabled':''}>+</button></div><button type="button" class="remove" data-cart-trash="${i}" aria-label="Remove ${esc(x.name)}">🗑️ Remove</button></div>${giftPicker(x,i)}</article>`}).join(''):'<p class="hint">No items selected yet. Tap Add more items to start your order.</p>';window.wishportCartGroups=groups;$('remainingHeading').textContent=pocket.length===40?'Your pocket is full (40 / 40)':`You have room for ${40-pocket.length} more items`;const fillers={nmt:'🎫',crowns:'👑',bells:'💰'};const fillLabel={nmt:'Nook Miles Tickets',crowns:'Royal Crowns',bells:'99,000 Bells'};const remain=40-pocket.length;$('fillPreview').textContent=remain>0&&fillers[fillMode]?`Your ${pocket.length} selected item${pocket.length===1?'':'s'} stay first. The remaining ${remain} slot${remain===1?'':'s'} will be filled with ${fillLabel[fillMode]}. Total: 40 items.`:fillMode==='default'?`Only your ${pocket.length} selected item${pocket.length===1?'':'s'} will appear in the command. The bot will use its default handling for the other ${remain} slots.`:'All 40 slots are already occupied by your selected items; no filler will be added.';document.querySelectorAll('input[name=fill]').forEach(r=>r.checked=r.value===fillMode);$('command').value=pocket.length||chosenVillager?cmd():'';$('copyMsg').textContent=!cmd()&&(pocket.length||chosenVillager)?'Cannot copy: '+issueSummary(pocket):'Ready to copy your hexadecimal $order command.';$('qty').textContent=pocket.length};$('openCart').onclick=()=>{cart();show('cartModal')};$('cartList').onclick=e=>{const plus=e.target.closest('[data-cart-plus]'),minus=e.target.closest('[data-cart-minus]'),trash=e.target.closest('[data-cart-trash]');const el=plus||minus||trash;if(!el)return;const ix=Number(el.dataset.cartPlus??el.dataset.cartMinus??el.dataset.cartTrash),group=window.wishportCartGroups?.[ix];if(!group)return;const match=x=>cartGroupKey(x)===group.key;const pos=pocket.findIndex(match);if(trash)pocket=pocket.filter(x=>!match(x));else if(minus&&pos>=0)pocket.splice(pos,1);else if(plus&&pocket.length<40)pocket.push({...group.x});savePocket();cart();};
+ $('cartList').innerHTML=groups.length?groups.map((g,i)=>{const x=g.x;const source=lookupItem(x);const img=source?.images?.[(x.variation||'')+'|'+(x.pattern||'')]||source?.images?.[(x.variation||'')+'|']||source?.image;const picture=img?`<img loading="lazy" alt="${esc(x.name)}" src="${esc(imageURL(img))}" onerror="window.wishportImageError(this)">`:'<span>Image unavailable</span>';return `<article class="requestedCard"><div class="requestedTop"><div class="requestedPicture">${picture}</div><div class="requestedDetails"><h4>${esc(x.name)}</h4><p>#${esc(codeFor(x))}</p>${x.variation||x.pattern?`<small>${esc([x.variation,x.pattern].filter(Boolean).join(' · '))}</small>`:''}${x.stackSize?`<small>${x.stackSize} per stack · ${g.count*x.stackSize} total</small>`:''}</div></div><div class="requestedControls"><div class="quantityStepper"><button type="button" data-cart-minus="${i}" aria-label="Decrease ${esc(x.name)}">−</button><output aria-label="Quantity">${g.count}</output><button type="button" data-cart-plus="${i}" aria-label="Increase ${esc(x.name)}" ${pocket.length>=40?'disabled':''}>+</button></div><button type="button" class="remove" data-cart-trash="${i}" aria-label="Remove ${g.count>1?'all ':''}${esc(x.name)}">🗑️ Remove${g.count>1?' all':''}</button></div>${giftPicker(x,i)}</article>`}).join(''):'<p class="hint">No items selected yet. Tap Add more items to start your order.</p>';window.wishportCartGroups=groups;$('remainingHeading').textContent=pocket.length===40?'Your pocket is full (40 / 40)':`You have room for ${40-pocket.length} more items`;const fillers={nmt:'🎫',crowns:'👑',bells:'💰'};const fillLabel={nmt:'Nook Miles Tickets',crowns:'Royal Crowns',bells:'99,000 Bells'};const remain=40-pocket.length;$('fillPreview').textContent=remain>0&&fillers[fillMode]?`Your ${pocket.length} selected item${pocket.length===1?'':'s'} stay first. The remaining ${remain} slot${remain===1?'':'s'} will be filled with ${fillLabel[fillMode]}. Total: 40 items.`:fillMode==='default'?`Only your ${pocket.length} selected item${pocket.length===1?'':'s'} will appear in the command. The bot will use its default handling for the other ${remain} slots.`:'All 40 slots are already occupied by your selected items; no filler will be added.';document.querySelectorAll('input[name=fill]').forEach(r=>r.checked=r.value===fillMode);$('command').value=pocket.length||chosenVillager?cmd():'';$('copyMsg').textContent=!cmd()&&(pocket.length||chosenVillager)?'Cannot copy: '+issueSummary(pocket):'';$('qty').textContent=pocket.length};$('openCart').onclick=()=>{cart();show('cartModal')};$('cartList').onclick=e=>{const plus=e.target.closest('[data-cart-plus]'),minus=e.target.closest('[data-cart-minus]'),trash=e.target.closest('[data-cart-trash]');const el=plus||minus||trash;if(!el)return;const ix=Number(el.dataset.cartPlus??el.dataset.cartMinus??el.dataset.cartTrash),group=window.wishportCartGroups?.[ix];if(!group)return;const match=x=>cartGroupKey(x)===group.key;const pos=pocket.findIndex(match);if(trash)pocket=pocket.filter(x=>!match(x));else if(minus&&pos>=0)pocket.splice(pos,1);else if(plus&&pocket.length<40)pocket.push({...group.x});savePocket();cart();};
 $('cartList').onchange=e=>{
  const select=e.target.closest('select[data-gift-group]');
  if(!select)return;
@@ -309,8 +352,8 @@ $('cartList').onchange=e=>{
  savePocket();
  cart();
 };
- $('backShopping').onclick=()=>{hide('cartModal');render()};$('addMoreCart').onclick=()=>{hide('cartModal');activateTab('database');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};$('addVillagerCart').onclick=()=>{hide('cartModal');activateTab('villagers');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};// Order tools: clear entire order, named saved orders, and direct copy with diagnostics.
-const copiedOrderMessage='Copied! Paste this in #wishport to join the queue.';
+ $('backShopping').onclick=()=>hide('cartModal');$('addMoreCart').onclick=()=>{hide('cartModal');activateTab('database');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};$('addVillagerCart').onclick=()=>{hide('cartModal');activateTab('villagers');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};// Order tools: named saved orders and direct copy with diagnostics.
+const copiedOrderMessage='Order copied. Send the command to Katrina, Mindy, or Moriah.';
 function showCopySuccess(){let n=document.getElementById('wishportCopySuccess');if(!n){n=document.createElement('div');n.id='wishportCopySuccess';n.setAttribute('role','status');n.setAttribute('aria-live','polite');n.style.cssText='position:fixed;z-index:999999;top:50%;left:50%;transform:translate(-50%,-50%);max-width:80vw;width:300px;padding:30px 22px;text-align:center;background:#fff;color:#2b2138;border:2px solid #d4b6ef;border-radius:20px;box-shadow:0 10px 60px #0009;font-weight:900;font-size:20px;line-height:1.5;letter-spacing:.10em;display:none';n.textContent=copiedOrderMessage;document.body.appendChild(n)}n.style.display='block';clearTimeout(window.wishportCopyTimer);window.wishportCopyTimer=setTimeout(()=>n.style.display='none',2800)}
 const SAVE_KEY='wishport_named_orders_v1';
 const readSavedOrders=()=>{try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(o)?o.slice(0,20):[]}catch(e){return []}};
@@ -321,7 +364,6 @@ $('saveNamedOrder').onclick=()=>{const name=$('saveOrderName').value.trim();if(!
 $('restoreSavedOrder').onclick=()=>{const n=$('savedOrderList').value;if(n==='')return;const o=namedOrders[Number(n)];if(!o)return;if(pocket.length&&!confirm('Replace your current order with "'+o.name+'"?'))return;const original=Array.isArray(o.pocket)?o.pocket:[];const safe=original.filter(x=>x&& !disallowedOrderEntry(x)&&!issueForItem(x)).slice(0,40);if(safe.length!==original.length){$('saveOrderNotice').textContent='Loaded '+safe.length+' of '+original.length+' saved slots. Removed missing, unverified or blocked item codes. Review before copying.'}else $('saveOrderNotice').textContent='Loaded "'+o.name+'".';pocket=safe;fillMode=['default','nmt','crowns','bells'].includes(o.fill)?o.fill:'default';chosenVillager=o.villager&&/^[A-Za-z0-9]{3,12}$/.test(o.villager.id)?o.villager:null;savePocket();saveVillager();cart();renderSelectedVillager();renderVillagers()};
 $('deleteSavedOrder').onclick=()=>{const n=$('savedOrderList').value;if(n==='')return;const o=namedOrders[Number(n)];if(!o||!confirm('Delete saved order "'+o.name+'" from this device?'))return;namedOrders.splice(Number(n),1);persistNamed();renderSaved();$('saveOrderNotice').textContent='Saved order deleted.'};
 renderSaved();
-$('clear').onclick=()=>{if(!pocket.length&&!chosenVillager)return;if(!confirm('Clear all '+pocket.length+' selected item slots AND the requested villager? Saved named orders will not be deleted.'))return;pocket=[];chosenVillager=null;fillMode='default';savePocket();saveVillager();cart();renderSelectedVillager();renderVillagers();$('copyMsg').textContent='Current order cleared. Your named saved orders are still available.'};
 function openOrderReview(){
  const codes=makeCodes();const txt=cmd();const warnings=[];
  if(!pocket.length)warnings.push('Select at least one item. Villager-only orders are not supported by this builder.');
@@ -336,8 +378,6 @@ function openOrderReview(){
  $('confirmCopy').disabled=!!warnings.length;$('reviewCopyMsg').textContent='';$('reviewModal').hidden=false;document.body.style.overflow='hidden';
 }
 function finishOrderCopy(){
- fillMode='default';
- cart();
  $('copyMsg').textContent=copiedOrderMessage;
  showCopySuccess();
 }
@@ -351,14 +391,14 @@ $('copy').onclick=async()=>{
  }catch(e){
   $('command').value=txt;
   $('command').focus();$('command').select();
-  $('copyMsg').textContent='Safari could not copy automatically. Tap and hold the selected command above, then choose Copy.';
+  $('copyMsg').textContent='Automatic copy is unavailable. Touch and hold the selected command, then choose Copy.';
  }
 };
 $('backToOrder').onclick=()=>{$('reviewModal').hidden=true;document.body.style.overflow='';};
 $('confirmCopy').onclick=async()=>{const txt=cmd();if(!txt||!makeCodes()||!pocket.length){$('reviewCopyMsg').textContent='Order failed validation. Return to the cart.';return}try{await navigator.clipboard.writeText(txt);$('backToOrder').click();finishOrderCopy()}catch(e){$('reviewCopyMsg').textContent='Copy was blocked by Safari. Return to cart and select the command text manually.';$('backToOrder').click();$('command').focus();$('command').select();}};
 
 
-extraFilterIds.forEach(id=>$(id).onchange=()=>{page=0;apply()});$('showVariants').onchange=()=>render();$('hideVariants').onchange=()=>{$('showVariants').checked=!$('hideVariants').checked;render()};$('explorerCart').onclick=()=>{$('openCart').click()};$('pageSize').onchange=()=>{pageSize=Number($('pageSize').value)||50;page=0;render()};$('goPage').onclick=()=>{const max=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(max,Math.max(1,Number($('jumpPage').value)||1))-1;render();$('search').scrollIntoView({block:'start'})};$('resetFilters').onclick=()=>{eventPicker.value='';eventType.value='';extraFilterIds.forEach(id=>$(id).value='');$('search').value='';$('category').value='';$('version').value='';quick='all';$('pills').querySelectorAll('.pill').forEach((b,i)=>b.classList.toggle('active',i===0));page=0;apply()};
+extraFilterIds.forEach(id=>$(id).onchange=()=>{page=0;apply()});$('showVariants').onchange=()=>render();$('hideVariants').onchange=()=>{$('showVariants').checked=!$('hideVariants').checked;render()};$('explorerCart').onclick=()=>{$('openCart').click()};$('pageSize').onchange=()=>{pageSize=Number($('pageSize').value)||50;page=0;render()};$('goPage').onclick=()=>renderAtPageControl($('goPage'),()=>{const max=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(max,Math.max(1,Math.trunc(Number($('jumpPage').value))||1))-1;render()});$('resetFilters').onclick=()=>{eventPicker.value='';eventType.value='';extraFilterIds.forEach(id=>$(id).value='');$('search').value='';$('category').value='';$('version').value='';quick='all';$('pills').querySelectorAll('.pill').forEach((b,i)=>b.classList.toggle('active',i===0));page=0;apply()};
 $('search').oninput=()=>{page=0;apply()};$('category').onchange=()=>{
  quick='all';$('pills').querySelectorAll('.pill').forEach((x,i)=>x.classList.toggle('active',i===0));
  $('search').value='';$('version').value='';
@@ -562,8 +602,8 @@ function renderLawnKits(){
  $('lawnKitNext').disabled=lawnPage+1>=pages;
 }
 $('lawnKitSearch').oninput=lawnSpecies.onchange=()=>{lawnPage=0;renderLawnKits();};
-$('lawnKitPrev').onclick=()=>{if(lawnPage>0){lawnPage--;renderLawnKits();}};
-$('lawnKitNext').onclick=()=>{if(!$('lawnKitNext').disabled){lawnPage++;renderLawnKits();}};
+$('lawnKitPrev').onclick=()=>renderAtPageControl($('lawnKitPrev'),()=>{lawnPage--;renderLawnKits()});
+$('lawnKitNext').onclick=()=>renderAtPageControl($('lawnKitNext'),()=>{lawnPage++;renderLawnKits()});
 let selectedCollection=null;
 function addPreset(c){
  if(!c||!c.items.length||c.items.length>40)return;
@@ -673,8 +713,8 @@ function renderVillagers(){
   return `<article class="villagerCard"><div class="villagerPortrait">${v.portrait?`<img src="${esc(v.portrait)}" data-original="${esc(v.portrait)}" alt="${esc(v.name)} portrait" loading="lazy" onerror="window.wishportImageError(this)">`:'<span class="noPhotoLabel">Portrait unavailable</span>'}</div><div class="villagerDetails"><h3>${esc(v.name)}</h3><p>${esc(v.species)} · ${esc(v.personality)}</p><p>🎂 ${esc(v.birthday||'Unknown')} · ${esc(v.hobby||'')}</p></div><button class="villagerPick ${active?'active':''}" data-villager="${i}" aria-pressed="${!!active}">${active?'✓ Selected':'+ Select villager'}</button></article>`;
  }).join('')||'<p class="empty">No villagers match your search.</p>';
  $('villagerPages').innerHTML=total>1?`<button class="secondary" id="villagerPrev" ${villagerPage===0?'disabled':''}>← Previous</button><span>${villagerPage+1} / ${total}</span><button class="secondary" id="villagerNext" ${villagerPage===total-1?'disabled':''}>Next →</button>`:'';
- if($('villagerPrev'))$('villagerPrev').onclick=()=>{villagerPage--;renderVillagers();$('villagerSearch').scrollIntoView({block:'start'})};
- if($('villagerNext'))$('villagerNext').onclick=()=>{villagerPage++;renderVillagers();$('villagerSearch').scrollIntoView({block:'start'})};
+ if($('villagerPrev'))$('villagerPrev').onclick=e=>renderAtPageControl(e.currentTarget,()=>{villagerPage--;renderVillagers()});
+ if($('villagerNext'))$('villagerNext').onclick=e=>renderAtPageControl(e.currentTarget,()=>{villagerPage++;renderVillagers()});
 }
 $('villagerGrid').onclick=e=>{const b=e.target.closest('[data-villager]');if(!b)return;const v=filteredVillagers[villagerPage*48+Number(b.dataset.villager)];if(!v)return;
  chosenVillager=chosenVillager?.id===v.id?null:{name:v.name,id:v.id};saveVillager();renderSelectedVillager();renderVillagers();};

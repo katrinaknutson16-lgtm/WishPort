@@ -18,19 +18,19 @@ function reportText(){
  const details=$('wpIssueDetails').value.trim();
  if(!type||!details){status.textContent='Choose a problem type and explain what happened first.';return null;}
  const name=$('wpIssueItem').value.trim(),code=$('wpIssueCode').value.trim();
- return ['WISHPORT PROBLEM REPORT','Issue: '+type,name?'Item/collection: '+name:null,code?'Item code: '+code:null,'Details: '+details,'Website: https://katrinaknutson16-lgtm.github.io/WishPort/','Submitted by: (add your Discord name if you wish)'].filter(Boolean).join('\n');
+ return ['WISHPORT PROBLEM REPORT','Issue: '+type,name?'Item/collection: '+name:null,code?'Item code: '+code:null,'Details: '+details,'Website: https://katrinaknutson16-lgtm.github.io/WishPort/','Submitted by: (add your name if you wish)'].filter(Boolean).join('\n');
 }
 async function copyReport(txt){
- try{await navigator.clipboard.writeText(txt);status.textContent='Copied! Paste this report into the WishPort Discord support conversation or message a moderator.';return true;}
+ try{await navigator.clipboard.writeText(txt);status.textContent='Report copied. Send it to Katrina, Mindy, or Moriah.';return true;}
  catch(e){
   const el=document.createElement('textarea');el.value=txt;el.style.cssText='position:fixed;left:-9999px;';document.body.append(el);el.select();let ok=false;try{ok=document.execCommand('copy');}catch(err){}el.remove();
-  status.textContent=ok?'Copied! Paste it into Discord.':'Copy blocked by the browser. Use Download text instead.';return ok;
+  status.textContent=ok?'Report copied. Send it to Katrina, Mindy, or Moriah.':'Copy blocked by the browser. Use Download text instead.';return ok;
  }
 }
 form?.addEventListener('submit',e=>{e.preventDefault();const text=reportText();if(text)copyReport(text);});
 $('wpDownloadReport')?.addEventListener('click',()=>{
  const txt=reportText();if(!txt)return;
  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='WishPort_Problem_Report.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='Downloaded a text report. Send it to a WishPort moderator or paste the text into Discord.';
+ const a=document.createElement('a');a.href=url;a.download='WishPort_Problem_Report.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);status.textContent='Report downloaded. Send it to Katrina, Mindy, or Moriah.';
 });
 })();
