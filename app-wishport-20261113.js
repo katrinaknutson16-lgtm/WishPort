@@ -509,9 +509,29 @@ function renderCollectionCards(found,emptyMessage){
  return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':'View room'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?"View orders":"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
 }
 
+// Keep one Collections card per room or bundle when multiple listings show the same build.
+const redundantCollectionNames = new Set([
+ 'Starter Plots Furniture Collection',
+ 'Star & Moon Collection',
+ 'Gyroid Set',
+ 'Indoor Café Collection (Alternate)',
+ 'Natural Bathroom Collection',
+ 'Winter Living Room Collection',
+ 'Starry Bedroom Collection (Alternate)',
+ 'Spooky Bedroom Collection (Alternate)',
+ 'Modern Bathroom Collection',
+ 'Lego Collection (Alternate)',
+ 'Cherry-Blossom DIY Recipes',
+]);
+
 function renderCollections(themes){
  const q=$(themes?'islandThemeSearch':'collectionSearch').value.trim().toLowerCase();
- const found=collections.filter(x=>Boolean(x.group)===themes&&!lawnKitVillagers.has(x.id)&&(x.name+' '+(x.group||'')).toLowerCase().includes(q));
+ const found=collections.filter(collection=>
+  Boolean(collection.group)===themes &&
+  !lawnKitVillagers.has(collection.id) &&
+  (themes || !redundantCollectionNames.has(collection.name)) &&
+  (collection.name+' '+(collection.group||'')).toLowerCase().includes(q)
+ );
  $(themes?'themesGrid':'collectionsGrid').innerHTML=renderCollectionCards(found,'No matching collections.');
 }
 
