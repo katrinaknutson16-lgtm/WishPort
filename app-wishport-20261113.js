@@ -353,7 +353,7 @@ $('cartList').onchange=e=>{
  cart();
 };
  $('backShopping').onclick=()=>hide('cartModal');$('addMoreCart').onclick=()=>{hide('cartModal');activateTab('database');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};$('addVillagerCart').onclick=()=>{hide('cartModal');activateTab('villagers');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};// Order tools: named saved orders and direct copy with diagnostics.
-const copiedOrderMessage='Order copied. Send the command to Katrina, Mindy, or Moriah.';
+const copiedOrderMessage='Order copied. Send the command to Katrina, Mindy, Moriah, or Jules.';
 function showCopySuccess(){let n=document.getElementById('wishportCopySuccess');if(!n){n=document.createElement('div');n.id='wishportCopySuccess';n.setAttribute('role','status');n.setAttribute('aria-live','polite');n.style.cssText='position:fixed;z-index:999999;top:50%;left:50%;transform:translate(-50%,-50%);max-width:80vw;width:300px;padding:30px 22px;text-align:center;background:#fff;color:#2b2138;border:2px solid #d4b6ef;border-radius:20px;box-shadow:0 10px 60px #0009;font-weight:900;font-size:20px;line-height:1.5;letter-spacing:.10em;display:none';n.textContent=copiedOrderMessage;document.body.appendChild(n)}n.style.display='block';clearTimeout(window.wishportCopyTimer);window.wishportCopyTimer=setTimeout(()=>n.style.display='none',2800)}
 const SAVE_KEY='wishport_named_orders_v1';
 const readSavedOrders=()=>{try{const o=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');return Array.isArray(o)?o.slice(0,20):[]}catch(e){return []}};
