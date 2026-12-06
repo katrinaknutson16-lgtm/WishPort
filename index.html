@@ -10,6 +10,11 @@
 #databasePanel .grid .item .add{background:#9670c9!important;color:#241830!important}
 #databasePanel .grid .item .options{background:#302738!important;color:#d3b8f3!important;border-color:#624c78!important}
 </style><style>
+.quickOrderSteps { margin: 8px 0 12px; padding-inline-start: 1.5rem; }
+.quickOrderSteps li + li { margin-block-start: 6px; }
+.collectionFilterBar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.collectionFilterBar select { flex: 1 1 175px; max-width: 22rem; min-height: 44px; }
+#collectionResults { margin: 8px 0 12px; }
 .itemDetails summary { cursor: pointer; padding: 6px 0; font-size: .875rem; }
 .itemDetails .meta { margin: 0 0 8px; overflow-wrap: anywhere; }
 #openCart { min-height: 44px; }
@@ -26,7 +31,11 @@
 </head><body><header><div class="inner"><h1>🌙 WishPort</h1><p>Your pocketful of magic · ACNH Order Builder</p><span class="releaseTag">✨ Expanded variation catalog · Nov 11</span><span class="heroTag">💜 Browse, filter and order · 40-slot pocket · $order</span></div></header><main>
 <section class="panel wpWelcome" aria-label="Welcome to WishPort">
   <strong>💜 Welcome to WishPort!</strong>
-  <p>Find your favorite ACNH items, build a pocket of up to 40 items, and send your order command to Katrina, Mindy, Moriah, or Jules.</p>
+  <ol class="quickOrderSteps" aria-label="Order in three steps">
+    <li><strong>Add items.</strong> Search the Database or choose a Collection. Each order holds up to 40 pocket slots.</li>
+    <li><strong>Tap View Order.</strong> Check your items and choose what to do with any empty slots.</li>
+    <li><strong>Copy and send.</strong> Tap <strong>Copy order command</strong> at the bottom. Send it to Katrina, Mindy, Moriah, or Jules.</li>
+  </ol>
   <details class="wpHowTo" id="wishportHowTo">
     <summary>📖 How to Order <span class="wpSummaryHint">Quick guide</span></summary>
     <div class="wpHowToBody">
@@ -165,6 +174,18 @@
 <section id="collectionsPanel" class="browsePanel" hidden>
 <div class="sectionIntro"><h2>🧺 Collections</h2><p>Browse room builds and item sets. Open a collection to see everything included.</p></div>
 <input class="search" type="search" id="collectionSearch" placeholder="🔎 Search collections…" aria-label="Search collections">
+<div class="collectionFilterBar">
+<label for="collectionCategory">Category</label>
+<select id="collectionCategory">
+<option value="all">All collections</option>
+<option value="rooms">Rooms</option>
+<option value="outdoor">Outdoor Builds</option>
+<option value="seasonal">Seasonal</option>
+<option value="furniture">Furniture Sets</option>
+<option value="other">Other Sets</option>
+</select>
+</div>
+<p id="collectionResults" class="hint" role="status"></p>
 <div class="collectionGrid" id="collectionsGrid"></div>
 </section>
 <section id="lawnKitsPanel" class="browsePanel" hidden>
@@ -227,7 +248,7 @@
 <script src="catalog-reference.js?v=20261113"></script>
 <script src="nookmart-collections.js?v=local-covers-1"></script>
 <script src="collection-expansion.js?v=20261203-cover-paths"></script>
-<script src="app-wishport-20261113.js?v=20261205-order-contacts"></script>
+<script src="app-wishport-20261113.js?v=20261206-browse-collections"></script>
 <style>
   button { touch-action: manipulation; }
   @media (pointer: coarse) {

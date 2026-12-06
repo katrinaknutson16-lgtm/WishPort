@@ -564,15 +564,43 @@ const redundantCollectionNames = new Set([
  'Cherry-Blossom DIY Recipes',
 ]);
 
+// Seasonal collections can also be found in their room, outdoor, or set category.
+const roomCollectionName=/\b(?:bedroom|bathroom|kitchen|laundry room|living(?: room)?|study|library|clubhouse|gaming|sorcerer.s den|cafe|coffee shop|bookstore|spa|bathhouse|store|restaurant|shop|hospital|attic|lounge|arcade|apartment|workshop|quarters|house|pirate ship|diner|pantry|tavern|pub|indoor|dressing room|commons|ramen|sewing spot|garage)\b/;
+const outdoorCollectionName=/\b(?:outdoor|wheatfield|patch|garden|graveyard|pool|beach|patio|pier|campsite|plaza|picnic|orchard|farm|yard|field|playground|forest|temple|mountain|ruin|castle|phonebox|fishing spot|station|riverside|well|gazebo|resting (?:spot|place)|sitting (?:spot|place)|stargazing|star gazing|concert|seaside|wheatfield|park|transport stop|sunny room outside|market stall|pumpkin stall)\b/;
+const seasonalCollectionName=/\b(?:christmas|toy day|hanukkah|turkey day|friendsgiving|winter|spring|summer|fall|autumn|frozen|illuminated|valentine(?:s)?|bunny day|festivale|halloween|spooky|pumpkin|shamrock|sakura|cherry[- ]blossom|new year|year of the|ornament|mushroom|saint patrick)\b/;
+const looseFurnitureCategories=new Set(['Housewares','Miscellaneous','Wall-Mounted','Ceiling Decor','Rugs','Wallpaper','Floors','Fencing','Gyroids']);
+const collectionTags=new Map();
+for(const collection of collections){
+ if(collection.group||lawnKitVillagers.has(collection.id))continue;
+ const name=collection.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const tags=new Set();
+ const outdoor=outdoorCollectionName.test(name)&&!/\bindoor\b/.test(name);
+ const room=roomCollectionName.test(name)&&(!outdoor||/\b(?:room|bedroom|kitchen|bathroom)\b/.test(name));
+ if(room)tags.add('rooms');
+ if(outdoor)tags.add('outdoor');
+ if(!room&&!outdoor){
+  const furniture=collection.items.filter(item=>looseFurnitureCategories.has(item.category)).length;
+  const supplies=/\b(?:diy|all (?:fish|bugs|sea animals|fossils|music)|materials?|flowers?|tools?|fish bait|cardboard box bundle|real art)\b/.test(name);
+  tags.add(!supplies&&furniture>0&&furniture*2>=collection.items.length?'furniture':'other');
+ }
+ if(seasonalCollectionName.test(name))tags.add('seasonal');
+ collectionTags.set(collection.id,tags);
+}
+
 function renderCollections(themes){
  const q=$(themes?'islandThemeSearch':'collectionSearch').value.trim().toLowerCase();
+ const category=themes?'all':$('collectionCategory').value;
  const found=collections.filter(collection=>
   Boolean(collection.group)===themes &&
   !lawnKitVillagers.has(collection.id) &&
   (themes || !redundantCollectionNames.has(collection.name)) &&
+  (category==='all' || collectionTags.get(collection.id)?.has(category)) &&
   (collection.name+' '+(collection.group||'')).toLowerCase().includes(q)
  );
- $(themes?'themesGrid':'collectionsGrid').innerHTML=renderCollectionCards(found,'No matching collections.');
+ $(themes?'themesGrid':'collectionsGrid').innerHTML=renderCollectionCards(found,themes?'No matching collections.':'No matches. Try a different search or choose All collections.');
+ if(!themes){
+  $('collectionResults').textContent=found.length+' '+(found.length===1?'collection':'collections');
+ }
 }
 
 const lawnKits=collections.filter(x=>lawnKitVillagers.has(x.id)).sort((a,b)=>{
@@ -680,6 +708,7 @@ $('collectionPreview').onclick=e=>{
  $('themePocket').textContent=pocket.length+' / 40 slots used';
 };
 $('collectionSearch').oninput=()=>renderCollections(false);
+$('collectionCategory').onchange=()=>renderCollections(false);
 $('islandThemeSearch').oninput=()=>renderCollections(true);
 $('addCollection').onclick=()=>addPreset(selectedCollection);
 $('collectionModal').addEventListener('click',e=>{if(e.target===$('collectionModal'))hide('collectionModal')});
@@ -725,7 +754,7 @@ $('qty').textContent=pocket.length;const updateExplorerCount=()=>{
  const count=Number($('qty').textContent);
  const full=count>=40;
  $('explorerCartCount').textContent=count+' / 40';
- $('openCart').textContent=full?'Edit Order':'View Order · '+count+'/40';
- $('pocketFull').textContent=full?'40/40 slots used':'';
+ $('openCart').textContent='View Order · '+count+'/40';
+ $('pocketFull').textContent=full?'Pocket full':'';
 };updateExplorerCount();new MutationObserver(updateExplorerCount).observe($('qty'),{childList:true,characterData:true,subtree:true});apply();
 })();
