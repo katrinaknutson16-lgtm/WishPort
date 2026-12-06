@@ -572,6 +572,10 @@ const looseFurnitureCategories=new Set(['Housewares','Miscellaneous','Wall-Mount
 const collectionTags=new Map();
 for(const collection of collections){
  if(collection.group||lawnKitVillagers.has(collection.id))continue;
+ if(collection.browseCategories){
+  collectionTags.set(collection.id,new Set(collection.browseCategories));
+  continue;
+ }
  const name=collection.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const tags=new Set();
  const outdoor=outdoorCollectionName.test(name)&&!/\bindoor\b/.test(name);
