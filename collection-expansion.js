@@ -949,8 +949,16 @@ window.WISHPORT_IMPORTED_COLLECTIONS.push(...[
   "name": "Fossil Dig Site",
   "cover": "collection-covers/wishport-reference-fossil-dig-site.jpg",
   "source": "wishport",
-  "note": "Rope off a lowered dig area and group the shovel, cart, and fossil specimens around it. The buried skeleton effect in the reference uses a custom ground design. Display fossils are included for an in-game alternative.",
+  "note": "Rope off a lowered dig area and group the shovel, cart, and fossil specimens around it. The buried skeleton effect in the reference uses a custom ground design. Display fossils are included for an in-game alternative. Bury the four unassessed fossils for visitors to dig up.",
   "items": [
+   [
+    "unassessed fossil",
+    "Unassessed",
+    "Fossils",
+    "0A13",
+    "https://acnhcdn.com/latest/MenuIcon/Fossil.png",
+    4
+   ],
    [
     "rope partition",
     "Gold & red",
