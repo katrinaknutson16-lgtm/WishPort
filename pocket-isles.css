@@ -1,0 +1,76 @@
+/* Shared Pocket Isles palette */
+:root {
+  color-scheme: light;
+  --ink: #153d58;
+  --teal: #087c8c;
+  --deep: #07566c;
+  --purple: var(--teal);
+  --line: #b9e7ef;
+  --seafoam: #e0fbf4;
+  --blush: #ffd3e5;
+  color: var(--ink);
+  background: #effcff;
+}
+body, .cartPage {
+  color: var(--ink);
+  background: linear-gradient(150deg,#e5fbff,#f0fff7 48%,#fff0fa) fixed;
+}
+body > header {
+  color: var(--deep);
+  background: linear-gradient(135deg,#50dce9,#92f2df 58%,#ffe271);
+  border-bottom: 6px solid #24c6b7;
+}
+header h1 {
+  display: inline-block;
+  background: white;
+  color: #075e75;
+  border: 3px solid #ff70a6;
+  border-radius: 20px;
+  padding: 4px 16px;
+  box-shadow: 0 4px 0 #e94f91;
+}
+header p { color: var(--deep); margin-top: 12px; }
+header .heroTag, header .releaseTag { background: #ffffffcf; color: var(--deep); border-color: white; }
+.panel, .wpSupport, .advancedFilters, .explorerFilterPanel, .pages, .browseJump,
+.collectionCard, .villagerCard, .sheet, .reviewCard, .dock, .cartPage .requestedCard,
+.cartPage .orderToolbox, .cartPage .fillOptions { background: white; border-color: var(--line); }
+.panel.wpWelcome { border: 2px solid #52d5df; box-shadow: 0 4px 16px #087c8c12; }
+.wpSupport, .variationsToggle, .explorerFilterField > span, .themeCover,
+.cartPage .requestedPicture, .cartPage .fillOptions label { background: var(--seafoam); color: var(--deep); }
+.browseTabs { background: #b9eef6; box-shadow: 0 4px 14px #07566c18; }
+.browseTabs .browseTab { color: var(--deep); background: #ffffffcf; }
+.browseTabs .browseTab.active, .cta, .add, .explorerCartButton, .pages button,
+.pill.active, .cartPage .quantityStepper button, .wpBackTop {
+  background: var(--teal); color: white; border-color: var(--teal);
+}
+.pages button:disabled { background: #e2eff2; color: #587381; }
+.collectionBtn, .secondary, .cartPageHead #backShopping, .x, .item .bottom .options {
+  background: #effcff; color: var(--deep); border-color: #a8dfe8;
+}
+.collectionCard { box-shadow: 0 4px 0 #0c6c861a; }
+.countTag, .roomPreviewBadge { color: var(--ink); background: #fff7ce; }
+.explorerIntro strong, .sectionIntro h2, .collectionBody h3, .cartPageHead h2,
+.cartPage .requestedDetails h4, .cartPage .fillOptions h3, .dockInfo strong { color: var(--ink); }
+.explorerExtra summary, .cartPage .cartSectionTitle, .cartPage .cartOverview strong:first-child,
+.variationCaption, .advancedFilters summary, .pages .status { color: var(--deep); }
+.status, .hint, .sectionIntro p, .explorerIntro span, .cartPage .requestedDetails p,
+.cartPage .requestedDetails small, .cartPage #copyMsg, .expandedInfo { color: #37586c; }
+#databasePanel .grid .item { background: white; color: var(--ink); border-color: var(--line); }
+#databasePanel .grid .art.picture { background: #effcff; }
+#databasePanel .grid .item h3 { color: var(--ink); }
+#databasePanel .grid .item .meta { color: #37586c; }
+#databasePanel .grid .fav { background: #fff0fa; color: #8b2453; border-color: #f2accb; }
+#databasePanel .grid .fav.on { background: var(--blush); color: #762047; }
+#databasePanel .grid .item.wishSelected { border-color: var(--teal); }
+.cartPage .cartProgress { background: #b9e7ef; }
+.cartPage .cartProgress div { background: var(--teal); }
+.cartPage .code { background: var(--ink); color: white; border-color: var(--teal); }
+.cartPage .quantityStepper { background: var(--seafoam); border-color: var(--line); }
+#wpReportForm :is(input,select,textarea), .explorerFilterField select, .collectionFilterBar select,
+.search, .filters select { background: white; color: var(--ink); border-color: #a8dfe8; }
+input[type=checkbox], input[type=radio], .cartPage .fillOptions input { accent-color: var(--teal); }
+:focus-visible { outline: 3px solid #a13fba; outline-offset: 2px; }
+.wpFirstTip { background: #fff7ce; color: var(--ink); border-color: #e0c766; }
+.wpFirstTip button { background: white; color: var(--deep); border-color: #a8dfe8; }
+.collectionCard .countTag { background: var(--seafoam); color: var(--deep); }
+#databasePanel .grid .item .art.picture img { mix-blend-mode: normal; filter: none; }
