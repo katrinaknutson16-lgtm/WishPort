@@ -307,7 +307,7 @@ const issueSummary=(entries,limit=5)=>{
  if(!issues.length)return 'An order code could not be generated. Check your selected items and filler options.';
  return issues.slice(0,limit).map(o=>'Slot '+o.slot+': '+(o.x?.name||'Unknown item')+' ['+String(o.x?.hex||'no code')+'] — '+o.reason).join('; ')+(issues.length>limit?'; plus '+(issues.length-limit)+' more.':'');
 };
-const giftColors=['Yellow','Pink','Orange','Light Green','Green','Mint','Light Blue','Purple','Navy','Blue','White','Red','Gold','Brown','Gray','Black'];
+const giftColors=['Yellow','Pink','Orange','Light Green','Green','Mint','Light Blue','Purple','Navy','Blue','White','Red','Gold','Brown','Gray','Black','Festive'];
 const giftColor=item=>giftColors[item.giftColor];
 function canWrap(item,code=codeFor(item)){
  return /^(Housewares|Miscellaneous|Wall-Mounted|Ceiling|Clothing - .+)$/i.test(lookupItem(item)?.browseCategory||'') &&
@@ -315,7 +315,7 @@ function canWrap(item,code=codeFor(item)){
 }
 function wrappedCode(item,code=codeFor(item)){
  if(!giftColor(item)||!canWrap(item,code))return code;
- const flags=BigInt(1+4*item.giftColor)<<24n;
+ const flags=BigInt(item.giftColor===16?0x3F:1+4*item.giftColor)<<24n;
  return (BigInt('0x'+code)|flags).toString(16).toUpperCase();
 }
 function giftPicker(item,index){
