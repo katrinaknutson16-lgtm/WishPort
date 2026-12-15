@@ -212,7 +212,7 @@
 </section></main><section id="cartModal" class="cartPage" hidden aria-label="WishPort order cart"><div class="cartPageInner"><div class="cartPageHead"><button class="secondary" id="backShopping" type="button">← Back to items</button><h2>POCKET<br>INVENTORY</h2></div>
 <div class="cartOverview"><strong id="cartCount">Items 0/40</strong><strong id="villagerCount">Villager requested 0/1</strong></div><div class="cartLinkRow"><button class="cta" type="button" id="addMoreCart">+ Add more items</button><button class="secondary" type="button" id="addVillagerCart">+ Add a villager</button></div>
 <div class="cartProgress"><div id="cartProgressBar"></div></div>
-<h3 class="cartSectionTitle">REQUESTED ITEMS</h3><div id="cartList" class="requestedCards"></div><div id="slots" class="slots" hidden style="display:none !important" aria-hidden="true"></div><h3 class="cartSectionTitle">REQUESTED VILLAGER</h3><div id="cartVillager" class="cartVillager"></div>
+<h3 class="cartSectionTitle">REQUESTED ITEMS</h3><button class="secondary" type="button" id="clearItems" style="margin-bottom:10px;min-height:44px">Clear All Items</button><div id="cartList" class="requestedCards"></div><div id="slots" class="slots" hidden style="display:none !important" aria-hidden="true"></div><h3 class="cartSectionTitle">REQUESTED VILLAGER</h3><div id="cartVillager" class="cartVillager"></div>
 <div id="remainingOptions" class="fillOptions" role="group" aria-label="Unused pocket slots">
 <h3 id="remainingHeading">Unused pocket slots</h3>
 <label><input type="radio" name="fill" value="default" checked><span><strong>Default bot behavior</strong><small>Leave extra slots unchanged; SysBot determines how to fill the order.</small></span></label>
@@ -240,7 +240,7 @@
 <script src="nookmart-collections.js?v=local-covers-1"></script>
 <script src="collection-expansion.js?v=20261206-screenshot-collections"></script>
 <script src="diy-recipe-collections.js?v=1"></script>
-<script src="app-wishport-20261113.js?v=20261211-festive-wrap"></script>
+<script src="app-wishport-20261113.js?v=20261214-clear-items"></script>
 <style>
   button { touch-action: manipulation; }
   @media (pointer: coarse) {
