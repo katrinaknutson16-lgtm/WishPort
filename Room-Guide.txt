@@ -1,0 +1,637 @@
+WishPort | 214 designs · 284 order cards
+Upload index.html and wishport-rooms.js at the site root. Merge the new pictures into collection-covers. Keep existing files. This replaces the four-room update.
+Each part is a separate order. Custom patterns must be applied in game. Unspecified artwork uses genuine versions. Where a color or pattern was left open, the first matching catalog variant was used. Listings with matching names or at least 80% similarity by distinct base items were skipped (Dice coefficient).
+
+Listed extras without a verified catalog match are excluded
+Artist's Office — Island and Yourland ×1, Trash Fishin' ×1
+Basement Library — Island Togetherness ×1
+Boho Bedroom 2.0 — Popular Pen Pal ×1
+Cafe and Eatery — Card from C.J. ×1
+Dark Livingroom — Stretch to Refresh! ×1, Island and Yourland ×1
+Designer's Office — Trash Fishin' ×1
+Elegant Bedroom — Hoard Reward ×1
+Elegant Princess Room — Trash Fishin' ×1
+Japanese Bath — Stretch to Refresh! ×1
+Mini Green Tea Set — Card from C.J. ×1
+Oddity Shop — Stretch to Refresh! ×1
+Pink Dress Shop — Trash Fishin' ×1
+Potion Room — Stretch to Refresh! ×1
+Redd's Market — Furniture Freshener ×1, Cast Master ×1, Popular Pen Pal ×1, Island and Yourland ×1
+Retro Livingroom — DIY Tools ×1
+Royal Moroccan Bedroom — Taking the Sting Out ×1, Trash Fishin' ×1, No More Loan Payments! ×1
+Sunny Kitchen — Popular Pen Pal ×1
+Tea Garden Room — Stretch to Refresh! ×1, Popular Pen Pal ×1
+Warm Christmas Livingroom — Cast Master ×1
+Wedding Hall — Trash Fishin' ×1
+White Plant Shop — Stretch to Refresh! ×2
+White Plant Shop 2.0 — Stretch to Refresh! ×1
+Wizard's Study — Stretch to Refresh! ×1
+
+Custom design codes
+
+Antique Road Collection
+Floor  MA-7608-5675-5324
+Panel  MA-9527-6699-0489
+Stall  MA-2986-1926-8832
+
+Beach Cafe
+Floor  MA-0519-6279-9825
+Wood  MA-0168-3363-9479
+Panel  MA-4142-2015-4703
+Cushion  MA-3218-3490-3655
+
+Beach Side Bar
+Floor  MA-8285-8825-5686
+
+Beach Sunset Bar
+Floor  MA-8569-4772-9405
+Panel  MA-1057-2811-1764
+&amp;  MA-9429-2968-9985
+Sofa  MA-6924-7702-4008
+
+Black Bathroom
+Shower Shelf  MA-0947-6874-6720
+
+Blue Lazy River Park
+Pool  MA-7600-5447-4210
+Water  MA-4545-4270-4159
+Floor  MA-8285-8825-5686
+Stall  MA-8933-6755-4654
+
+Boho Bedroom 2.0
+Blanket  MA-1003-3155-1936
+The pattern on panels and floor lamp  MA-9889-8626-8395
+Table cloth  MA-7135-1773-9190
+Chair patterns  MA-1065-5000-3245
+
+Brick Gate Alley
+Road and Drain cover  MA-0707-5876-8415
+
+Brown Plant Shop
+Floor  MA-5562-5643-0974
+&amp;  MA-7608-5675-5324
+Enterance Door  MA-2425-9010-3488
+Umbrella (Plant Box)  MA-1157-2762-7145
+Stall  MA-3926-4717-2320
+
+Castle Garden
+Flooring  MA-4669-7727-6234
+
+Castle Pool Collection
+Ground/Pool Pattern  MA-5653-8645-9948
+&amp;  MA-7209-5987-4531
+
+Coffee Canopy
+Stone path and wooden path  MA-1283-5110-7425
+
+Coffee Shop
+Panel  MA-9278-7443-5692
+Sign  MA-8674-1895-0346
+Wooden Mini Table  MA-6842-9408-6302
+
+Cozy Mini Yard
+Mat  MA-7326-8673-7519
+Dirt path and rock  MA-3491-9192-1322
+
+Duckie Splash Pad
+Brick  MA-1848-4652-3407
+Dirt path  MA-2543-9826-6192
+
+Elves Office
+Panel  MA-8331-8399-5406
+Floor  MA-8331-8399-5406
+Wooden path  MA-8511-9497-6748
+Mistletoe  MA-4553-7637-5899
+Cushion  MA-6391-5639-0860
+
+Farm Restaurant
+Ground  MA-1944-3607-0570
+Soil  MA-4013-2434-7459
+Corridor  MA-9217-3164-2626
+Stall  MA-0686-4693-6303
+Sign  MA-8057-2149-9617
+Bench Cloth  MA-3218-3490-3655
+Panel  MA-9683-6421-3107
+
+Farmer's Market
+Stall  MA-8683-1483-7433
+Signpost  MA-9168-2692-7535
+Floor  MA-5116-9644-5826
+Panel  MA-5517-5987-0962
+
+Flea Market
+Ground  MA-0530-9650-9120
+Sign  MO-WW8K-WD7J-46XR
+Label  MA-0530-9650-9120
+
+Flower Pop-up Shop
+Bag, Label, Ground  MA-9278-7443-5692
+Panel  MA-0687-4578-5842
+Stall  MA-3388-7483-7826
+
+Flower Stall
+Panel  MA-0072-7953-8851
+Floor  MA-8206-4916-8204
+
+Food Truck Bakery
+Truck  MA-4768-4586-1946
+Stone  MA-4829-3131-7470
+Floor  MA-1501-6813-9562
+Rugs  MA-6249-5786-0459
+
+Fountain Garden
+Rugs  MA-6249-5786-0459
+Entrance Floor  MA-8321-3694-3130
+Tile  MA-7973-6879-0870
+
+Halloween Market
+Stall  MO-920X-D0K0-YTYN
+
+Ice Cream Truck
+Simple Panel  MA-0287-0418-4154
+Stall  MA-0063-1205-5936
+Floor  MA-6484-9431-6155
+Truck  MA-0287-0418-4154
+
+Ione's Celestial Garden
+Stepping stones  MA-4471-1720-0257
+Stone circle  MA-2720-8144-2213
+Blue sparkles  MO-C630-65T6-Q2WK
+Blue crystal flowers  MO-CGQ3-8PBL-L9JP
+
+Japanese Home
+Stone Floor  MA-8755-6993-7187
+Stall  MA-7812-9701-2247
+Outer Floor  MO-3BPX-JG4J-30P3
+Wooden Floor  MA-7812-9701-2247
+Panel  MA-7812-9701-2247
+
+Japanese Restaurant
+Stall  MO-B2C5-SDP7-0D39
+Plain Wooden Shop Sign  MO-1YHJ-JNCF-QX3G
+Simple Panel  MO-KR2D-TBHY-YL70
+
+Marshall's Cafe Garden
+Small flowers  MO-8V5S-TTBM-WPD7
+Stepping stones  MA-4471-1720-0257
+Green fence, brown  MO-Y713-HQG5-HFMR
+Green fence, ivy  MO-X79J-DVJP-XQ0W
+Ruins brick path  MA-5046-8029-3752
+
+Midnight Soju Corner
+Bottles  MA-8290-0781-6869
+Drain cover  MA-0707-5876-8415
+Gravel  MA-1848-4652-3407
+
+Mini Bamboo Spring Garden
+Stone on ground  MA-1598-4266-3835
+
+Mini Cherry Picnic Set
+Rugs  MA-2241-1342-8655
+
+Mini Christmas Fireplace
+Rug/Sofa  MA-7754-1162-8427
+Rug Fringe  MA-3271-3867-8667
+
+Mini Flower Set
+Wooden path  MA-5046-8029-3752
+
+Mini Green Tea Set
+Floor  MA-3388-7483-7826
+Sign  MA-9278-7443-5692
+Panel  MA-3276-3988-8166
+
+Mini Orange Picnic Set
+Floor  MA-1198-6674-7793
+
+Mini Outdoor Movie
+Rug  MA-4170-9183-3024
+
+Mini Peach Picnic Set
+Rugs  MA-6249-5786-0459
+
+Mini Pear Picnic Set
+Rugs  MA-9629-0801-8170
+
+Mini Picnic Set
+Rugs  MA-2106-4071-0050
+Cushion  MA-8976-1222-4929
+
+Mini Pumpkin Carving Farm
+Sign  MA-4214-0766-6085
+Maple  MA-2236-8762-5035
+
+Mini White Resting Area
+Floor  MA-2251-3549-1930
+
+Mini Zen Garden
+Floor  MA-5465-5630-2028
+
+Oddity Shop
+Sign  MA-9594-6023-2655
+Bat Taxidermy  MA-4524-1159-2071
+Wooden Planks  MA-6352-6078-6250
+Cat Skull  MA-7646-4142-2425
+Plant Shelf  MO-G68G-6SKD-LVB5
+Potion Shelf  MO-V4WN-0894-76SH
+Oddities Shelf  MA-3769-2284-6304
+Forturn Teller Stall  MA-8432-6616-7302
+
+Outdoor Bakery
+Floor  MA-9278-7443-5692
+Stall  MA-1317-7876-0620
+
+Outdoor Black Cafe
+Panel  MA-3912-7497-3098
+&amp;  MA-7812-9701-2247
+Floor  MA-5051-8907-0938
+Stall &amp; Sign  MA-8674-1895-0346
+
+Outdoor Christmas Tree
+Floor  MA-8285-8825-5686
+Cushion  MA-6395-2549-3945
+
+Outdoor Dark Cafe
+Custom Code for flooring  MO-M9JD-C74Q-5CMG
+
+Outdoor Light Cafe
+Custom Code for flooring  MO-J2HK-363V-DNYQ
+
+Outdoor White Cafe
+Panel  MA-2573-3202-8369
+Stall  MA-2986-1926-8832
+
+Overgrown Garden Corner
+Dirt path  MA-2543-9826-6192
+
+Pink Playground
+Floor  MA-4654-6691-0952
+
+Potion Room
+Simple Panel  MA-5947-2552-5111
+
+Pumpkin Cafe
+Floor  MA-5877-1937-8682
+Stall  MA-5702-8504-1091
+Panel  MA-5877-1937-8682
+&amp;  MA-2514-1298-8297
+Menu  MA-0667-9505-5442
+Sign  MA-7787-0933-0098
+
+Pumpkin Carving Farm
+Table with cloth  MO-Q9LY-P6FC-RPGJ
+Plain wooden shop sign  MO-QXSF-0HY9-VYDJ
+Simple Panel  MO-YK8T-8KNB-QRXS
+Stall  MO-920X-D0K0-YTYN
+
+Raymond's Executive Garden
+Small flowers  MO-8V5S-TTBM-WPD7
+Stepping stones  MA-4471-1720-0257
+
+Redd's Market
+Ground  MO-4HQQ-NK79-PCLH
+
+Royal Tea Party
+Floor  MA-1950-5745-5085
+&amp;  MA-3256-7335-9439
+
+Rustic Bathroom
+Sink Mirror  MA-8106-9516-3993
+Simple Panel Door - (L)  MO-6TT2-GFTB-N988
+(R)  MO-NN01-DD7R-W3RS
+
+Sasha's Bunny Garden
+Small flowers  MO-8V5S-TTBM-WPD7
+Stepping stones  MA-4471-1720-0257
+
+Shino's Sakura Courtyard
+Sakura path  MO-WXD8-5N7K-DHC2
+Sakura petal stone  MO-V22K-MP7W-DLJW
+Sakura stepping stones  MO-C2G6-LL03-GFL3
+More sakura designs  MA-1368-5516-4246
+Ruins brick path  MA-5046-8029-3752
+Stepping stones  MA-4471-1720-0257
+
+Shokudo Ramen Shop
+Ground &amp; Panel  MA-2852-7295-1791
+Stall &amp; Cushion  MA-6896-2190-4573
+
+Small Stable
+Panel  MA-7404-8704-3027
+Horse  MA-8106-9516-3993
+
+Spooky Castle Collection
+Floor  MA-9459-9045-8690
+
+Spooky Dessert Shop
+Stall  MA-2799-9944-3938
+Sign  MA-2633-3618-4132
+Panel  MA-8455-7609-5102
+Cake  MA-0599-7747-9334
+
+Spooky Garden
+Floor  MA-5698-5260-1603
+
+Spooky Library Castle
+Floor  MA-2404-6716-6100
+
+Spooky Oddity Shop
+Floor  MA-6352-6078-6250
+Panel  MA-5947-2552-5111
+Stall  MA-7769-4996-1568
+
+Spooky Pumpkin Farm
+Wooden Plank  MA-6352-6078-6250
+Sign  MA-4214-0766-6085
+
+Spooky Pumpkin Food
+Floor  MA-0573-3763-7016
+Flower Floor  MA-9307-3105-5081
+Sign Pumpkin Cake  MA-5207-7337-9069
+Stall  MA-9527-6699-0489
+
+The Secret Garden Archway
+Mixed wood panel 1  MO-BCTS-VP7K-C99F
+Mixed wood panel 2  MO-LWYP-HCDB-6L6H
+Flowers and leaves  MO-6QB4-65F0-DM5F
+Brick  MO-9HRJ-412K-N5NJ
+Lace doily  MO-XC0G-84HN-RBGY
+
+Tomato Farm
+Tomato Ground  MA-5465-5630-2028
+Mushroom Ground  MA-6352-6078-6250
+Maple  MA-3350-0173-4520
+Stone Slab  MA-9321-6369-7677
+
+Turkey Day Feast
+Floor  MA-1240-0265-5003
+&amp;  MA-2041-6987-3897
+
+Vintage Kitchen
+Pantry  MA-6902-1704-8820
+Table cloth  MA-2931-2946-7718
+Tiles  MA-5340-2006-6227
+
+White Plant Shop
+Floor  MA-5045-7448-4706
+Panel &amp; Stall  MA-2058-4583-3165
+
+White Plant Shop 2.0
+Leaf base  MA-2666-2445-8950
+White base  MA-8569-4772-9405
+Panel  MA-7028-9671-0206
+Cushion/Sign  MA-1567-5085-3448
+Stall  MA-2969-3000-8022
+
+Wisteria Pond Sanctuary
+Stepping stones  MO-SPN1-5LQ3-BTKK
+Stepping stones 3  MO-R59M-V5B3-QTRB
+Wide natural wood planks  MA-4148-5947-9804
+
+Wizard's Study
+Panel  MA-5947-2552-5111
+
+Zen Picnic Area
+Wooden Path  MA-9278-7443-5692
+
+Designs included
+Able's Restaurant
+Antique Pawn Shop
+Antique Road Collection
+Arcade Room
+Artist's Office
+Auto Shop
+Autumn Farmstead
+Autumn Pumpkin Stall
+Basement Gym
+Basement Library
+Basketball Court Collection
+Beach Cafe
+Beach Side Bar
+Beach Sunset Bar
+Beau's Bedroom
+Big Classroom
+Black Bathroom
+Blue Elegant Bedroom
+Blue Lazy River Park
+Blue Moroccan Bath
+Blue Moroccan Livingroom
+Boho Bedroom 2.0
+Boutique Shop
+Brick Gate Alley
+Brown Plant Shop
+Brunch Cafe
+Cafe and Eatery
+Castle Garden
+Castle Pool Collection
+Ceremony Hall
+Christmas Basement Livingroom
+Classic Japanese Restaurant
+Classroom 2.0
+Classy Living Room
+Coffee Canopy
+Coffee Shop
+Convenience Store
+Cozy Bathroom
+Cozy Christmas Livingroom
+Cozy Christmas Lodge
+Cozy Green Kitchen
+Cozy Harvest Garden
+Cozy Mini Yard
+Dark Livingroom
+Designer's Office
+Dessert Cafe
+Dress Shop
+Duckie Splash Pad
+Elegant Bedroom
+Elegant Bedroom #2
+Elegant Princess Room
+Elegant Sunday Brunch
+Ellie's Bedroom
+Elves Office
+Falling Snow Livingroom
+Fancy Diningroom
+Farm Restaurant
+Farmer's Market
+Farmhouse Patio
+Flea Market
+Flower Pop-up Shop
+Flower Stall
+Food Truck Bakery
+Fountain Garden
+Garden Bedroom
+Garden Party Lounge
+Garden Tea Room
+Gothic Bedroom
+Green Bathroom
+Green Master Bedroom
+Hair Salon
+Halloween Market
+Halloween Pumpkin Patch
+Haunted Garden
+Hello Kitty Diner
+Highrise Studio
+Ice Cream Truck
+Ione's Celestial Garden
+Isabelle's Cafe
+Japanese Bath
+Japanese Home
+Japanese Restaurant
+Japanese Zen Garden
+Jungle Cabin
+Kim's White Kitchen Set
+Kitty Terrazzo Apartment
+Lala's Bedroom
+Lighthouse Park
+Lost Island Dock
+Lu's Imperial Bedroom
+Lux Living Room
+Luxury Entrance
+Shopping Center Rest Area
+Maple's Bedroom
+Maple's Cafe
+Marshall's Cafe Garden
+Meadow Greenhouse
+Medieval Kitchen
+Midnight Soju Corner
+Mini Apple Picnic Set
+Mini Bamboo Spring Garden
+Mini Cherry Picnic Set
+Mini Christmas Fireplace
+Mini Flower Set
+Mini Fountain Set
+Mini Green Tea Set
+Mini Orange Picnic Set
+Mini Outdoor Movie
+Mini Peach Picnic Set
+Mini Pear Picnic Set
+Mini Picnic Set
+Mini Picnic Set 2.0
+Mini Pumpkin Carving Farm
+Mini White Resting Area
+Mini Zen Garden
+Modern Studio Apartment
+Moroccan Livingroom
+Mush Camp
+Mystic Garden
+Nook's Cafe
+Nook's Grocery
+Nordic Livingroom
+Oddity Shop
+Oishi Ramen Shop
+Onsen Spa Room
+Outdoor Bakery
+Outdoor Black Cafe
+Outdoor Boutique Shop
+Outdoor Christmas Tree
+Outdoor Dark Cafe
+Outdoor Light Cafe
+Outdoor Orchard Cafe
+Outdoor Wedding Chapel
+Outdoor White Cafe
+Overgrown Garden Corner
+Park Rest Area
+Pet Shop
+Petite Bakery
+Pie Restaurant
+Pink Dessert Cafe
+Pink Dress Shop
+Pink Gaming Room
+Pink Hair and Spa
+Pink Livingroom
+Pink Playground
+Pink Princess
+Plant Shop
+Potion Room
+Presidential Suite
+Pumpkin Cafe
+Pumpkin Carving Farm
+Pumpkin Harvest Picnic
+Ramshackle Kitchen
+Ranch Livingroom
+Raymond's Executive Garden
+Redd's Market
+Retro Livingroom
+Royal Moroccan Bedroom
+Royal Tea Party
+Rustic Bathroom
+Sasha's Bunny Garden
+Sasha's Cafe
+Shino's Sakura Courtyard
+Shokudo Ramen Shop
+Sky Dining Restaurant
+Small Classroom
+Small Farm
+Small Stable
+Spooky Castle Collection
+Spooky Dessert Shop
+Spooky Dining Room
+Spooky Garden
+Spooky Graveyard Site
+Spooky Library Castle
+Spooky Livingroom 2.0
+Spooky Oddity Shop
+Spooky Pumpkin Farm
+Spooky Pumpkin Food
+Studio Bedroom
+Sunny Kitchen
+Susie's Black Kitchen
+Tea Garden Room
+The Dock
+The Secret Garden Archway
+Theme Park Entrance
+Timmy's Bedroom
+Timmy's Dessert Cafe
+Tomato Farm
+Tommy's Restaurant
+Tom's Kitchen
+Traditional Tea Room
+Turkey Day Feast
+Vine Restaurant
+Vintage Concierge
+Vintage Kitchen
+Vintage Moroccan Livingroom
+VIP Boutique Shop
+Warm Christmas Livingroom
+Wedding Hall
+White Bathroom
+White Comfy Livingroom
+White Cozy Livingroom
+White Cozy Room
+White Elegant Livingroom
+White Plant Shop
+White Plant Shop 2.0
+White Vintage Kitchen
+Winter Lounge
+Winter White Bedroom
+Wisteria Pond Sanctuary
+Wizard's Study
+Yunomori Onsen & Spa
+Zen Picnic Area
+Zen Tea Room
+
+Skipped listings and closest matches
+Beach Bar — Beach Bar Collection
+Brown Castle Collection — Forest Castle Collection
+Campsite Collection — Campsite Collection
+Christmas Livingroom — Christmas Living Room Collection
+Cute Pink Bedroom — Cute Pink Bedroom Collection
+Elegant Livingroom — Elegant Living Room Collection
+Elegant Sitting Area — Wedding Reception Collection
+Honey Bee Farm — Beekeeper Collection
+Japanese Living Room — Japanese Living
+Modern Bathroom — Modern Bathroom Collection
+Modern Kitchen — Modern Kitchen Collection (Alternate)
+Modern Livingroom — Modern Living Room Collection
+Outdoor Cafe — Outdoor Cafe Collection
+Outdoor Movie — Outdoor Movie Theater Collection
+Outdoor Sitting Area — Farmers Market Patio Collection
+Pink Bathroom — Pink Bathroom Collection
+Pumpkin Farm — Pumpkin Farm Collection
+Starry Bedroom — Starry Bedroom Collection (Alternate)
+Surf Shop — Surf Shop Collection
+Tiki Bar — Tikibar Collection
+White Cozy Kitchen — White Ranch Kitchen
+White Luxury Livingroom — Elegant Living
+Winter Livingroom — Winter Living Room Collection
+Witch's Study — Magic Study
