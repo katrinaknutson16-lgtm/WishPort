@@ -18,7 +18,16 @@
 .plotItems {margin:1rem 0}
 </style>
 <style>.themeCover{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;background:#f3eef9;padding:1rem;min-height:7rem}.themeCover img{width:100%;height:auto;object-fit:contain}</style>
-<link rel="stylesheet" href="pocket-isles.css?v=20261208"></head><body><header><div class="inner"><h1>🌙 WishPort</h1><p>Your pocketful of magic · ACNH Order Builder</p><span class="releaseTag">✨ Expanded variation catalog · Nov 11</span><span class="heroTag">💜 Browse, filter and order · 40-slot pocket · $order</span></div></header><main>
+<link rel="stylesheet" href="pocket-isles.css?v=20261208"><style>
+#collectionOrderParts[hidden],#collectionOrderParts [hidden],#addCollection[hidden]{display:none!important}
+#collectionOrderParts>*{width:100%;min-width:0}
+#collectionOrderParts .wpTabs,#collectionOrderParts .wpActions{display:flex;gap:6px;flex-wrap:wrap}
+#collectionOrderParts button{flex:1 1 110px;min-height:44px;margin:0;padding:8px;border-radius:14px;font-size:14px;line-height:1.25}
+.wpTabs button{font-weight:700;background:#f5efff;color:#583980;border:1px solid #cbb8e5;cursor:pointer}
+.wpTabs button[aria-pressed=true]{background:#62399b;color:white;border-color:#62399b}
+#collectionOrderParts .hint:empty{display:none}
+#collectionOrderParts textarea{box-sizing:border-box;font-size:16px}
+</style></head><body><header><div class="inner"><h1>🌙 WishPort</h1><p>Your pocketful of magic · ACNH Order Builder</p><span class="releaseTag">✨ Expanded variation catalog · Nov 11</span><span class="heroTag">💜 Browse, filter and order · 40-slot pocket · $order</span></div></header><main>
 <section class="panel wpWelcome" aria-label="Welcome to WishPort">
   <strong>💜 Welcome to WishPort!</strong>
   <ol class="quickOrderSteps" aria-label="Order in three steps">
@@ -241,7 +250,7 @@
 <script src="collection-expansion.js?v=20261206-screenshot-collections"></script>
 <script src="diy-recipe-collections.js?v=1"></script>
 <script src="wishport-rooms.js?v=238"></script>
-<script src="app-wishport-20261113.js?v=20261214-clear-items"></script>
+<script src="app-wishport-20261113.js?v=20261216-pocket-tabs"></script>
 <style>
   button { touch-action: manipulation; }
   @media (pointer: coarse) {

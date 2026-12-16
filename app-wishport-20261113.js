@@ -527,7 +527,20 @@ for (const item of items) {
  const code=orderCode(item);
  importedCatalog.set(exactKey(item.name,code.length===4?code.padStart(16,'0'):code),item);
 }
-const importedCollections=(window.WISHPORT_IMPORTED_COLLECTIONS||[]).map((collection,index)=>{
+// Keep consecutive, matching room parts together without changing the order data.
+function roomCards(rows){
+ const cards=[];
+ for(let i=0;i<rows.length;i++){
+  const a=rows[i], b=rows[i+1], name=a.name.replace(/ · Part 1 of 2$/,'');
+  if(name!==a.name && a.cover && b?.cover===a.cover && b.name===name+' · Part 2 of 2'
+    && a.items.reduce((n,r)=>n+r[5],0)===40 && b.items.length){
+   cards.push({...a,name,items:a.items.concat(b.items)});
+   i++;
+  }else cards.push(a);
+ }
+ return cards;
+}
+const importedCollections=roomCards(window.WISHPORT_IMPORTED_COLLECTIONS||[]).map((collection,index)=>{
  const recipeSet=collection.items.length>0 && (collection.items.every(row=>row[2]==='Recipes') || collection.name==='Cherry Blossom DIY Collection');
  const rows=recipeSet?collection.items.filter(row=>row[2]==='Recipes'):collection.items;
  const entries=rows.flatMap(([name,variation,category,code,image,quantity])=>{
@@ -562,7 +575,7 @@ function coverMarkup(c){
  }
  return `<div class="collectionCover realRoomCover"><img src="${esc(c.cover)}" loading="lazy" alt="${esc(c.name)} collection preview">${c.source?"":'<span class="roomPreviewBadge">ACTUAL ACNH ROOM</span>'}</div>`;}
 function renderCollectionCards(found,emptyMessage){
- return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":c.recipeSet?"RECIPE CARDS":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':c.recipeSet?'View recipes':'View room'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?"View orders":"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
+ return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":c.recipeSet?"RECIPE CARDS":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':c.recipeSet?'View recipes':'View room'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?("View "+Math.ceil(c.items.length/40)+" pockets"):"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
 }
 
 // Keep one Collections card per room or bundle when multiple listings show the same build.
@@ -676,6 +689,49 @@ $('lawnKitSearch').oninput=lawnSpecies.onchange=()=>{lawnPage=0;renderLawnKits()
 $('lawnKitPrev').onclick=()=>renderAtPageControl($('lawnKitPrev'),()=>{lawnPage--;renderLawnKits()});
 $('lawnKitNext').onclick=()=>renderAtPageControl($('lawnKitNext'),()=>{lawnPage++;renderLawnKits()});
 let selectedCollection=null;
+function pocketCommand(items){
+ if(!items.length||items.length>40||items.some(x=>disallowedOrderEntry(x)))return '';
+ const codes=items.map(codeFor);
+ if(codes.some((code,i)=>!supportedItemCode(items[i],code)||DISALLOWED_CODES.has(code.toUpperCase())))return '';
+ return '$order '+codes.join(' ');
+}
+function showPocketTabs(room,host){
+ const parts=[];
+ for(let i=0;i<room.items.length;i+=40)parts.push(room.items.slice(i,i+40));
+ $('collectionDescription').textContent=room.items.length+' items in '+parts.length+' pockets. Send each order separately.';
+ host.innerHTML='<div class="wpTabs" role="group" aria-label="Choose a pocket"></div><div class="wpActions"><button type="button" class="cta"></button><button type="button" class="secondary"></button></div><div role="status" class="hint"></div><textarea readonly hidden aria-label="Order command"></textarea>';
+ const [tabs,actions,status,manual]=host.children;
+ const [copy,add]=actions.children;
+ function select(i){
+  const items=parts[i],label='Pocket '+(i+1);
+  Array.from(tabs.children).forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+  selectedCollection={...room,items};
+  copy.textContent='Copy '+label+' order';
+  add.textContent='Add to cart';
+  status.textContent='';manual.hidden=true;manual.value='';
+  add.onclick=()=>addPreset({...room,items});
+  copy.onclick=async()=>{
+   const command=pocketCommand(items);
+   if(!command){status.textContent='Invalid order. No items copied.';return}
+   try{
+    await navigator.clipboard.writeText(command);
+    if(selectedCollection?.items===items)status.textContent=label+' copied · '+items.length+' items';
+   }catch{
+    if(selectedCollection?.items!==items)return;
+    manual.value=command;manual.hidden=false;manual.focus();manual.select();
+    status.textContent='Select the command and tap Copy.';
+   }
+  };
+  renderCollectionItems();
+  $('collectionPreview').scrollTop=0;
+ }
+ parts.forEach((items,i)=>{
+  const b=document.createElement('button');b.type='button';
+  b.textContent='Pocket '+(i+1)+' · '+items.length;
+  b.onclick=()=>select(i);tabs.append(b);
+ });
+ select(0);
+}
 function addPreset(c){
  if(!c||!c.items.length||c.items.length>40)return;
  const invalidRaw=c.items.map((x,i)=>({slot:i+1,code:String(x.hex||'')})).filter(x=>c.source?!supportedItemCode(c.items[x.slot-1],x.code):!/^[0-9A-F]{16}$/i.test(x.code));
@@ -703,23 +759,12 @@ $('lawnKitsGrid').onclick=$('themesGrid').onclick=$('collectionsGrid').onclick=e
  $('addCollection').hidden=theme||split;
  batches.hidden=!split;
  batches.replaceChildren();
- if(split){
-  for(let start=0;start<selectedCollection.items.length;start+=40){
-   const batch=selectedCollection.items.slice(start,start+40);
-   const button=document.createElement('button');
-   button.type='button';button.className='collectionBtn';
-   button.textContent='Add order '+(start/40+1)+' · '+batch.length+' items';
-   const collection={...selectedCollection,items:batch};
-   button.onclick=()=>addPreset(collection);
-   batches.appendChild(button);
-  }
- }
-
  $('themeQuery').value='';
  $('themePageNav').hidden=!theme;
  themePage=0;
- renderCollectionItems();
+ if(split)showPocketTabs(selectedCollection,batches);else renderCollectionItems();
  show('collectionModal');
+ $('collectionModal').querySelector('.sheet').scrollTop=0;
 };
 let themePage=0;
 let visibleThemeItems=[];
