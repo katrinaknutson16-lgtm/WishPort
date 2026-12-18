@@ -163,8 +163,9 @@ function matchesEvent(item) {
  if (!eventType.value) return true;
  return (item.browseCategory === 'Recipes') === (eventType.value === 'recipes');
 }
-function apply(){const q=$('search').value.trim().toLowerCase(),cat=$('category').value,v=$('version').value;
- filtered=items.filter(x=>{if(browsingEvents && !matchesEvent(x))return false;if(q&&!(x.name.toLowerCase().includes(q)||categoryFor(x).toLowerCase().includes(q)||x.variationLabel.toLowerCase().includes(q)))return false;if(cat&&cat.startsWith('group:')){const group=cat.slice(6);if(group==='Materials'&&categoryFor(x)!=='Materials')return false;if(group==='DIY Recipes'&&x.category!=='Recipes')return false;if(group==='Furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(group==='Clothing'&&!isClothing(x))return false;if(group==='3.0 items'&&x.version!=='3.0.0')return false;if(group==='Favorites'&&!fav.has(x.name+'|'+x.category))return false;}else if(cat&&categoryFor(x)!==cat)return false;if(v&&x.version!==v)return false;if(quick==='materials'&&categoryFor(x)!=='Materials')return false;if(quick==='3'&&x.version!=='3.0.0')return false;if(quick==='furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(quick==='clothing'&&!isClothing(x))return false;if(quick==='diy'&&x.category!=='Recipes')return false;if(quick==='favorites'&&!fav.has(x.name+'|'+x.category))return false;if(!hasFilter(filterData(x).t,$('themeSelect').value))return false;if(!hasFilter(filterData(x).s,$('seriesSelect').value))return false;if(!hasFilter(filterData(x).i,$('interactionSelect').value))return false;if(!hasFilter(filterData(x).c,$('colorSelect').value))return false;return true});if($('hideVariants')?.checked){const seen=new Set();filtered=filtered.filter(x=>{const key=x.name+'|'+categoryFor(x);if(seen.has(key))return false;seen.add(key);return true;});}const sort=$('sort').value;
+const normalizeSearch=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
+function apply(){const q=normalizeSearch($('search').value.trim()),cat=$('category').value,v=$('version').value;
+ filtered=items.filter(x=>{if(browsingEvents && !matchesEvent(x))return false;if(q&&!(normalizeSearch(x.name).includes(q)||normalizeSearch(categoryFor(x)).includes(q)||normalizeSearch(x.variationLabel).includes(q)))return false;if(cat&&cat.startsWith('group:')){const group=cat.slice(6);if(group==='Materials'&&categoryFor(x)!=='Materials')return false;if(group==='DIY Recipes'&&x.category!=='Recipes')return false;if(group==='Furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(group==='Clothing'&&!isClothing(x))return false;if(group==='3.0 items'&&x.version!=='3.0.0')return false;if(group==='Favorites'&&!fav.has(x.name+'|'+x.category))return false;}else if(cat&&categoryFor(x)!==cat)return false;if(v&&x.version!==v)return false;if(quick==='materials'&&categoryFor(x)!=='Materials')return false;if(quick==='3'&&x.version!=='3.0.0')return false;if(quick==='furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(quick==='clothing'&&!isClothing(x))return false;if(quick==='diy'&&x.category!=='Recipes')return false;if(quick==='favorites'&&!fav.has(x.name+'|'+x.category))return false;if(!hasFilter(filterData(x).t,$('themeSelect').value))return false;if(!hasFilter(filterData(x).s,$('seriesSelect').value))return false;if(!hasFilter(filterData(x).i,$('interactionSelect').value))return false;if(!hasFilter(filterData(x).c,$('colorSelect').value))return false;return true});if($('hideVariants')?.checked){const seen=new Set();filtered=filtered.filter(x=>{const key=x.name+'|'+categoryFor(x);if(seen.has(key))return false;seen.add(key);return true;});}const sort=$('sort').value;
  if(sort!=='default'){
   filtered.sort((a,b)=>sort==='za'?b.name.localeCompare(a.name):a.name.localeCompare(b.name)||a.variationLabel.localeCompare(b.variationLabel));
  }render()}
@@ -409,11 +410,10 @@ $('backToOrder').onclick=()=>{$('reviewModal').hidden=true;document.body.style.o
 $('confirmCopy').onclick=async()=>{const txt=cmd();if(!txt||!makeCodes()||!pocket.length){$('reviewCopyMsg').textContent='Order failed validation. Return to the cart.';return}try{await navigator.clipboard.writeText(txt);$('backToOrder').click();finishOrderCopy()}catch(e){$('reviewCopyMsg').textContent='Copy was blocked by Safari. Return to cart and select the command text manually.';$('backToOrder').click();$('command').focus();$('command').select();}};
 
 
-extraFilterIds.forEach(id=>$(id).onchange=()=>{page=0;apply()});$('showVariants').onchange=()=>render();$('hideVariants').onchange=()=>{$('showVariants').checked=!$('hideVariants').checked;render()};$('explorerCart').onclick=()=>{$('openCart').click()};$('pageSize').onchange=()=>{pageSize=Number($('pageSize').value)||50;page=0;render()};$('goPage').onclick=()=>renderAtPageControl($('goPage'),()=>{const max=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(max,Math.max(1,Math.trunc(Number($('jumpPage').value))||1))-1;render()});$('resetFilters').onclick=()=>{eventPicker.value='';eventType.value='';extraFilterIds.forEach(id=>$(id).value='');$('search').value='';$('category').value='';$('version').value='';quick='all';$('pills').querySelectorAll('.pill').forEach((b,i)=>b.classList.toggle('active',i===0));page=0;apply()};
+extraFilterIds.forEach(id=>$(id).onchange=()=>{page=0;apply()});$('showVariants').onchange=()=>render();$('hideVariants').onchange=()=>{$('showVariants').checked=!$('hideVariants').checked;page=0;apply()};$('explorerCart').onclick=()=>{$('openCart').click()};$('pageSize').onchange=()=>{pageSize=Number($('pageSize').value)||50;page=0;render()};$('goPage').onclick=()=>renderAtPageControl($('goPage'),()=>{const max=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(max,Math.max(1,Math.trunc(Number($('jumpPage').value))||1))-1;render()});$('resetFilters').onclick=()=>{eventPicker.value='';eventType.value='';$('hideVariants').checked=false;$('showVariants').checked=true;extraFilterIds.forEach(id=>$(id).value='');$('search').value='';$('category').value='';$('version').value='';quick='all';$('pills').querySelectorAll('.pill').forEach((b,i)=>b.classList.toggle('active',i===0));page=0;apply()};
 $('search').oninput=()=>{page=0;apply()};$('category').onchange=()=>{
  quick='all';$('pills').querySelectorAll('.pill').forEach((x,i)=>x.classList.toggle('active',i===0));
- $('search').value='';$('version').value='';
- for(const id of extraFilterIds)$(id).value='';
+ // Keep the active search, version and advanced filters when choosing a category.
  page=0;apply();
 };$('version').onchange=()=>{page=0;apply()};$('sort').onchange=()=>{page=0;apply()};
 // New catalog sections: Database, Collections and Categories.
@@ -573,9 +573,9 @@ function coverMarkup(c){
   const previews=c.group?c.coverItems:c.items.slice(0,4);
   return '<div class="themeCover">'+previews.map(x=>`<img src="${esc(imageURL(x.image))}" data-original="${esc(x.image)}" onerror="window.wishportImageError(this)" alt="${esc(x.name)}" loading="lazy">`).join('')+'</div>';
  }
- return `<div class="collectionCover realRoomCover"><img src="${esc(c.cover)}" loading="lazy" alt="${esc(c.name)} collection preview">${c.source?"":'<span class="roomPreviewBadge">ACTUAL ACNH ROOM</span>'}</div>`;}
+ return `<div class="collectionCover realRoomCover"><img src="${esc(c.cover)}" data-original="${esc(c.cover)}" onerror="window.wishportImageError(this)" loading="lazy" alt="${esc(c.name)} collection preview">${c.source?"":'<span class="roomPreviewBadge">ACTUAL ACNH ROOM</span>'}</div>`;}
 function renderCollectionCards(found,emptyMessage){
- return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":c.recipeSet?"RECIPE CARDS":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':c.recipeSet?'View recipes':'View room'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?("View "+Math.ceil(c.items.length/40)+" pockets"):"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
+ return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":c.recipeSet?"RECIPE CARDS":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':c.recipeSet?'View recipes':collectionTags.get(c.id)?.has('rooms')?'View room':collectionTags.get(c.id)?.has('outdoor')?'View build':'View set'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?("View "+Math.ceil(c.items.length/40)+" pockets"):"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
 }
 
 // Keep one Collections card per room or bundle when multiple listings show the same build.
@@ -747,14 +747,14 @@ for(const collection of collections){
 }
 
 function renderCollections(themes){
- const q=$(themes?'islandThemeSearch':'collectionSearch').value.trim().toLowerCase();
+ const q=normalizeSearch($(themes?'islandThemeSearch':'collectionSearch').value.trim());
  const category=themes?'all':$('collectionCategory').value;
  const found=collections.filter(collection=>
   Boolean(collection.group)===themes &&
   !lawnKitVillagers.has(collection.id) &&
   (themes || !redundantCollectionNames.has(collection.name)) &&
   (category==='all' || collectionTags.get(collection.id)?.has(category)) &&
-  (collection.name+' '+(collection.group||'')).toLowerCase().includes(q)
+  normalizeSearch(collection.name+' '+(collection.group||'')).includes(q)
  );
  $(themes?'themesGrid':'collectionsGrid').innerHTML=renderCollectionCards(found,themes?'No matching collections.':'No matches. Try a different search or choose All collections.');
  if(!themes){
