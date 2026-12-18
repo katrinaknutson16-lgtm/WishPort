@@ -598,48 +598,151 @@ const roomCollectionName=/\b(?:bedroom|bathroom|kitchen|laundry room|living(?: r
 const outdoorCollectionName=/\b(?:outdoor|wheatfield|patch|garden|graveyard|pool|beach|patio|pier|campsite|plaza|picnic|orchard|farm|yard|field|playground|forest|temple|mountain|ruin|castle|phonebox|fishing spot|station|riverside|well|gazebo|resting (?:spot|place)|sitting (?:spot|place)|stargazing|star gazing|concert|seaside|wheatfield|park|transport stop|sunny room outside|market stall|pumpkin stall)\b/;
 const seasonalCollectionName=/\b(?:christmas|toy day|hanukkah|turkey day|friendsgiving|winter|spring|summer|fall|autumn|frozen|illuminated|valentine(?:s)?|bunny day|festivale|halloween|spooky|pumpkin|shamrock|sakura|cherry[- ]blossom|new year|year of the|ornament|mushroom|saint patrick)\b/;
 const looseFurnitureCategories=new Set(['Housewares','Miscellaneous','Wall-Mounted','Ceiling Decor','Rugs','Wallpaper','Floors','Fencing','Gyroids']);
-// These kits use indoor scenery or contain a set rather than an outdoor layout.
+// Explicit preview-reviewed categories take priority over imported labels and title heuristics.
+// Rooms, outdoor builds, furniture and other sets are mutually exclusive.
+// Seasonal remains an independent tag; DIY collections stay in Recipes.
 const reviewedBuildCategories=new Map([
- ['Concert Collection','rooms'],
- ['Festivale Concert Collection','rooms'],
- ['Ice Castle Collection','rooms'],
- ['Outdoor Movie Theater Collection','rooms'],
- ['Roman Garden Collection','rooms'],
- ['Scenic Mountain Collection','rooms'],
- ['Ruin Collection','furniture'],
+ ["2021 Christmas Collection", "rooms"],
+ ["2024 Christmas Collection", "outdoor"],
+ ["2026 Christmas Collection", "outdoor"],
+ ["70s Hippie Collection", "outdoor"],
+ ["Ancient Egypt Collection", "rooms"],
+ ["Apple Pie Shop Collection", "outdoor"],
+ ["Artful Hotel Room Collection", "rooms"],
+ ["Bayou Noodle Shop Collection", "outdoor"],
+ ["Beekeeper Collection", "outdoor"],
+ ["Birch Room Collection", "rooms"],
+ ["Boho Friendsgiving Collection", "rooms"],
+ ["Bookstore Collection", "outdoor"],
+ ["Botany Collection", "rooms"],
+ ["Brown Plant Shop", "outdoor"],
+ ["Butterfly Room Collection", "rooms"],
+ ["Cabin Bunk Bed Collection", "rooms"],
+ ["Cauldrons Keep", "outdoor"],
+ ["Christmas Collection", "rooms"],
+ ["Christmas Ornament Collection", "other"],
+ ["Citycore Collection", "outdoor"],
+ ["Citycore Collection (Alternate)", "outdoor"],
+ ["Cityscape Collection", "outdoor"],
+ ["Club Collection", "rooms"],
+ ["Concert Collection", "rooms"],
+ ["Construction Collection", "outdoor"],
+ ["Cozy Christmas Collection", "rooms"],
+ ["Cozy Christmas Collection (Alternate)", "rooms"],
+ ["Cozy Fall Afternoon Tea Space", "outdoor"],
+ ["Cozy Fall Bakery", "outdoor"],
+ ["Cozy Fall Laundry Spot", "outdoor"],
+ ["Cozy Fall Pizzaria", "outdoor"],
+ ["Cozy Fall Pumpkin Pie Shop", "outdoor"],
+ ["Cozy Fall Reading Spot", "outdoor"],
+ ["Cozy Fall Sewing Spot", "outdoor"],
+ ["Cozy Fall Workshop", "outdoor"],
+ ["DAL Collection", "other"],
+ ["Deep Sea Collection", "rooms"],
+ ["Elegant Hotel Room Collection", "rooms"],
+ ["Fairy Collection", "outdoor"],
+ ["Fall Market Collection", "outdoor"],
+ ["Fall Reading Area Collection", "outdoor"],
+ ["Feast Collection", "rooms"],
+ ["Festivale Collection", "outdoor"],
+ ["Festivale Concert Collection", "rooms"],
+ ["Fish Market Collection", "outdoor"],
+ ["Fish Market Collection (Alternate)", "outdoor"],
+ ["Fitness Collection", "rooms"],
+ ["Flower Pop-up Shop", "outdoor"],
+ ["Garden Bedroom", "rooms"],
+ ["Garden Tea Room", "rooms"],
+ ["Green Fall Dining Set", "outdoor"],
+ ["Greenhouse Collection", "rooms"],
+ ["Gulliver Collection", "other"],
+ ["Gyroid Collection", "other"],
+ ["Hanukkah Collection", "rooms"],
+ ["Ice Castle Collection", "rooms"],
+ ["Italian Cafe Collection", "outdoor"],
+ ["Kawaii Collection", "rooms"],
+ ["Kid's Room Collection", "rooms"],
+ ["Kidcore Collection", "rooms"],
+ ["Leo Collection", "rooms"],
+ ["Market Collection", "outdoor"],
+ ["Mini Cat Cafe Collection", "outdoor"],
+ ["Mini Coffee Shop Collection", "outdoor"],
+ ["Mini Green Tea Set", "outdoor"],
+ ["Mini Valentine Collection", "outdoor"],
+ ["Moroccan Collection", "rooms"],
+ ["Moroccan Collection (Alternate)", "rooms"],
+ ["Movie Theater Collection", "rooms"],
+ ["Nordic Collection", "rooms"],
+ ["Outdoor Movie Theater Collection", "outdoor"],
+ ["Pastel Cafe Collection", "outdoor"],
+ ["Pirate Collection (Alternate)", "furniture"],
+ ["Plant Shop", "outdoor"],
+ ["Potion Pantry", "outdoor"],
+ ["Pumpkin Carving Set", "outdoor"],
+ ["Roman Garden Collection", "outdoor"],
+ ["Royal Tea Party", "outdoor"],
+ ["Rustic Fall Garage Set", "outdoor"],
+ ["Safari Collection", "outdoor"],
+ ["Saint Patrick's Day Collection", "rooms"],
+ ["Scenic Mountain Collection", "outdoor"],
+ ["Sci-Fi Bar", "rooms"],
+ ["Shopping Center Rest Area", "rooms"],
+ ["Small Fall Storage Spot", "outdoor"],
+ ["Small Spooky Storage Spot", "outdoor"],
+ ["Spindle Sisters Sewing Spot", "outdoor"],
+ ["Splatoon Collection", "furniture"],
+ ["Spooky Collection (Alternate)", "outdoor"],
+ ["Spooky Oddity Shop", "outdoor"],
+ ["Spooky Pumpkin Food", "outdoor"],
+ ["Spooky Room Collection", "rooms"],
+ ["Summoning Circle Collection", "outdoor"],
+ ["Sunny Room Collection", "rooms"],
+ ["Tea Garden Room", "rooms"],
+ ["Tea Room Collection", "rooms"],
+ ["Tea Room Collection (Alternate)", "rooms"],
+ ["Teddy Bear Tea Party Collection", "outdoor"],
+ ["Tiki Bar Collection (Alternate)", "outdoor"],
+ ["Tikibar Collection", "outdoor"],
+ ["Toadstool Tavern", "outdoor"],
+ ["Turkey Day Collection (Alternate)", "rooms"],
+ ["Valentine Afternoon Tea Space", "outdoor"],
+ ["Valentine Collection", "outdoor"],
+ ["Vaporwave Collection", "rooms"],
+ ["Wedding Reception Collection", "outdoor"],
+ ["Wild West Collection", "outdoor"],
+ ["Witch Collection", "rooms"],
+ ["Witches Hut", "outdoor"],
+ ["Wizard Collection", "outdoor"],
+ ["Year Of The Dragon Collection", "rooms"],
+ ["Zelda Collection (Alternate)", "furniture"],
 ]);
 const collectionTags=new Map();
+const primaryCollectionCategories=['rooms','outdoor','furniture','other'];
 for(const collection of collections){
  if(collection.group||lawnKitVillagers.has(collection.id))continue;
- if(collection.recipeSet){
-  const tags=new Set(['recipes']);
-  if(seasonalCollectionName.test(collection.name.toLowerCase()))tags.add('seasonal');
-  collectionTags.set(collection.id,tags);
-  continue;
- }
- if(collection.browseCategories){
-  collectionTags.set(collection.id,new Set(collection.browseCategories));
-  continue;
- }
  const name=collection.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const importedTags=new Set(collection.browseCategories||[]);
  const tags=new Set();
- const reviewed=reviewedBuildCategories.get(collection.name);
- if(reviewed){
-  tags.add(reviewed);
-  if(seasonalCollectionName.test(name))tags.add('seasonal');
-  collectionTags.set(collection.id,tags);
-  continue;
+ if(collection.recipeSet||importedTags.has('recipes')){
+  tags.add('recipes');
+ }else{
+  let primary=reviewedBuildCategories.get(collection.name);
+  if(!primary){
+   // Imported categories describe the intended design, not the furniture used in it.
+   const assigned=primaryCollectionCategories.filter(category=>importedTags.has(category));
+   if(assigned.length===1)primary=assigned[0];
+   else if(/\bindoor\b/.test(name))primary='rooms';
+   else if(outdoorCollectionName.test(name))primary='outdoor';
+   else if(roomCollectionName.test(name))primary='rooms';
+   else if(assigned.length)primary=assigned[0];
+   else{
+    const furniture=collection.items.filter(item=>looseFurnitureCategories.has(item.category)).length;
+    const supplies=/\b(?:diy|all (?:fish|bugs|sea animals|fossils|music)|materials?|flowers?|tools?|fish bait|cardboard box bundle|real art)\b/.test(name);
+    primary=!supplies&&furniture>0&&furniture*2>=collection.items.length?'furniture':'other';
+   }
+  }
+  tags.add(primary);
  }
- const outdoor=outdoorCollectionName.test(name)&&!/\bindoor\b/.test(name);
- const room=roomCollectionName.test(name)&&(!outdoor||/\b(?:room|bedroom|kitchen|bathroom)\b/.test(name));
- if(room)tags.add('rooms');
- if(outdoor)tags.add('outdoor');
- if(!room&&!outdoor){
-  const furniture=collection.items.filter(item=>looseFurnitureCategories.has(item.category)).length;
-  const supplies=/\b(?:diy|all (?:fish|bugs|sea animals|fossils|music)|materials?|flowers?|tools?|fish bait|cardboard box bundle|real art)\b/.test(name);
-  tags.add(!supplies&&furniture>0&&furniture*2>=collection.items.length?'furniture':'other');
- }
- if(seasonalCollectionName.test(name))tags.add('seasonal');
+ if(importedTags.has('seasonal')||(!collection.browseCategories&&seasonalCollectionName.test(name)))tags.add('seasonal');
  collectionTags.set(collection.id,tags);
 }
 
