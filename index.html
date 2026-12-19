@@ -31,7 +31,75 @@
 #collectionModal .sheetHead h2{min-width:0;overflow-wrap:anywhere}
 #collectionModal .sheetHead .x{flex-shrink:0}
 @media(max-width:360px){#collectionModal .sheet{padding-left:12px;padding-right:12px}#collectionOrderParts button{flex-basis:100px}#collectionModal .collectionPreview{grid-template-columns:minmax(0,1fr)}}
-</style></head><body><header><div class="inner"><h1>🌙 WishPort</h1><p>Your pocketful of magic · ACNH Order Builder</p><span class="releaseTag">✨ Expanded variation catalog · Nov 11</span><span class="heroTag">💜 Browse, filter and order · 40-slot pocket · $order</span></div></header><main>
+</style><script>try{if(new URLSearchParams(location.search).get('layout')!=='classic')document.documentElement.dataset.wpLayout='redesign'}catch(e){}</script><style>
+html:not([data-wp-layout=redesign]) .wpV2Only{display:none!important}
+html[data-wp-layout=redesign]{--wp-ink:#153d58;--wp-teal:#075e75;--wp-edge:#24c6b7;--wp-mint:#e6fbf5;--wp-pink:#ff72ae}
+html[data-wp-layout=redesign] body{background:linear-gradient(135deg,#e5fbff,#f0fff7 54%,#fff0fa);color:var(--wp-ink)}
+html[data-wp-layout=redesign] header{background:linear-gradient(135deg,#50dce9,#92f2df 58%,#ffe271);border-bottom:2px solid var(--wp-edge);padding:16px 16px 14px!important}
+html[data-wp-layout=redesign] header .inner{max-width:1240px;margin:auto;position:relative;text-align:left}
+html[data-wp-layout=redesign] header h1{margin:0;font-size:clamp(25px,4vw,37px);line-height:1.16;color:var(--wp-teal)}
+html[data-wp-layout=redesign] header p{margin:4px 0 0;font-size:13px;color:var(--wp-ink)}
+html[data-wp-layout=redesign] header :is(.releaseTag,.heroTag){display:none}
+.wpLayoutSwitch{display:inline-block;font-size:12px;color:#075e75;background:#ffffffb8;border:1px solid #ffffff;border-radius:100px;padding:6px 11px;text-decoration:none;line-height:1.3}
+html[data-wp-layout=redesign] .wpLayoutSwitch{position:absolute;right:0;top:0}
+html[data-wp-layout=redesign] main{max-width:1240px;margin:auto;padding:14px 16px 106px}
+html[data-wp-layout=redesign] .browseTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;padding:7px;border:1px solid #b7eae4;border-radius:19px;background:#fff;box-shadow:0 3px 16px #075e750b;margin:0 0 12px;overflow:visible}
+html[data-wp-layout=redesign] .browseTab{min-height:44px;padding:8px 5px;font-size:13px;line-height:1.2;white-space:normal;border:0;border-radius:12px;background:white;color:#153d58}
+html[data-wp-layout=redesign] .browseTab.active{background:linear-gradient(135deg,#b3f4ef,#cffbe0);color:#075e75;box-shadow:inset 0 0 0 1px #24c6b7;font-weight:800}
+html[data-wp-layout=redesign] .wpQuickHelp{display:flex;align-items:start;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+html[data-wp-layout=redesign] .wpQuickHelp .wpWelcome{flex:1;min-width:140px;padding:0!important;border:0!important;margin:0!important;background:transparent!important;box-shadow:none!important}
+html[data-wp-layout=redesign] .wpWelcome>.quickOrderSteps,html[data-wp-layout=redesign] .wpWelcome>strong{display:none}
+html[data-wp-layout=redesign] .wpQuickHelp .wpSupport{flex:1;min-width:180px;margin:0!important}
+html[data-wp-layout=redesign] .wpQuickHelp :is(.wpHowTo,.wpSupport){border:1px solid #bde9e4!important;border-radius:12px;background:#ffffffce;margin:0}
+html[data-wp-layout=redesign] .wpQuickHelp :is(.wpHowTo,.wpSupport)>summary{font-size:13px;padding:9px 12px}
+html[data-wp-layout=redesign] .wpQuickHelp :is(.wpSummaryHint,.wpSupportHint){display:none}
+html[data-wp-layout=redesign] #wpFirstTip{margin:0 0 12px}
+html[data-wp-layout=redesign] .wpHomeHero{background:linear-gradient(120deg,#ffffffea,#e3fff4);border:1px solid #a0e6df;border-radius:22px;padding:clamp(20px,4vw,42px);box-shadow:0 8px 25px #075e7510}
+html[data-wp-layout=redesign] .wpHomeHero h2{font-size:clamp(23px,4vw,36px);color:#075e75;margin:0 0 7px;line-height:1.2}
+html[data-wp-layout=redesign] .wpHomeHero p{margin:0 0 18px;font-size:15px}
+html[data-wp-layout=redesign] .wpHomeSearch{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,155px) auto;gap:8px;align-items:stretch}
+html[data-wp-layout=redesign] .wpHomeSearch :is(input,select,button){min-height:48px;width:100%;margin:0;border-radius:12px}
+html[data-wp-layout=redesign] .wpHomeSearch button{background:#075e75;color:white;padding:0 23px}
+html[data-wp-layout=redesign] .wpHomeHeading{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px;gap:12px}
+html[data-wp-layout=redesign] .wpHomeHeading h2{margin:0;font-size:20px;color:#075e75}
+html[data-wp-layout=redesign] .wpHomeHeading button{padding:6px 12px;min-height:36px;border-radius:100px;font-size:13px}
+html[data-wp-layout=redesign] .wpBrowseGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+html[data-wp-layout=redesign] .wpBrowseGrid button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;background:white;border:1px solid #b7eae4;border-radius:17px;min-height:87px;padding:12px 7px;color:#153d58;font-size:13px;line-height:1.2;box-shadow:0 3px 10px #075e7509}
+html[data-wp-layout=redesign] .wpBrowseGrid button span{font-size:25px}
+html[data-wp-layout=redesign] .wpFeaturedGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html[data-wp-layout=redesign] .wpFeaturedCard{display:block;text-align:left;padding:0!important;border:1px solid #b7eae4;background:white;border-radius:16px;overflow:hidden;color:#153d58;box-shadow:0 4px 13px #075e750e}
+html[data-wp-layout=redesign] .wpFeaturedCard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#e2f7f5}
+html[data-wp-layout=redesign] .wpFeaturedCard strong{display:block;padding:12px;font-size:14px}
+html[data-wp-layout=redesign] .explorerIntro{padding:12px 0;background:transparent;border:0;box-shadow:none;margin:0}
+html[data-wp-layout=redesign] .explorerIntro>span{font-size:13px}
+html[data-wp-layout=redesign] .explorerToolbar{margin:0 0 8px}
+html[data-wp-layout=redesign] .wpModeRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}
+html[data-wp-layout=redesign] .wpModeRow>span{font-size:12px;color:#47677a}
+html[data-wp-layout=redesign] .wpModeToggle{display:flex;background:white;border:1px solid #b7eae4;border-radius:12px;padding:3px;gap:3px}
+html[data-wp-layout=redesign] .wpModeToggle button{border:0;background:white;color:#075e75;border-radius:9px;font-size:13px;min-height:37px;padding:6px 12px}
+html[data-wp-layout=redesign] .wpModeToggle button[aria-pressed=true]{background:#c4f5ed;font-weight:800}
+html[data-wp-layout=redesign] .wpVariantPicker{display:grid;gap:3px;font-size:11px;color:#47677a;margin:5px 0}
+html[data-wp-layout=redesign] .wpVariantPicker select{display:block;width:100%;min-width:0;max-width:100%;min-height:39px;border:1px solid #a9dedb;border-radius:9px;background:#f5fffd;color:#153d58;padding:6px;font-size:13px}
+html[data-wp-layout=redesign] .wpCollectionControls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
+html[data-wp-layout=redesign] .wpCollectionControls label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700}
+html[data-wp-layout=redesign] .wpCollectionControls select{border:1px solid #a9dedb;border-radius:10px;min-height:42px;padding:6px 10px;background:white;color:#153d58}
+html[data-wp-layout=redesign] .collectionBody{position:relative;padding-right:12px}
+html[data-wp-layout=redesign] .collectionBody:has(.wpCollectionStar) h3{padding-right:34px}
+html[data-wp-layout=redesign] .wpCollectionStar{position:absolute;right:9px;top:8px;min-width:34px;min-height:34px;font-size:23px;color:#b83576;border:1px solid #f5cce0;background:#fff3f8;border-radius:50%;padding:0;line-height:1}
+html[data-wp-layout=redesign] .wpCollectionStar[aria-pressed=true]{background:#ffd7e9;color:#b83576}
+html[data-wp-layout=redesign] .wpBulkWrap{padding:13px;border:1px solid #a9dedb;border-radius:15px;background:#f5fffd;display:flex;flex-wrap:wrap;align-items:end;gap:9px;margin:10px 0}
+html[data-wp-layout=redesign] .wpBulkWrap label{display:flex;flex:1;min-width:140px;flex-direction:column;font-weight:700;font-size:13px;gap:5px}
+html[data-wp-layout=redesign] .wpBulkWrap select{width:100%;min-height:44px;border-radius:10px;padding:7px}
+html[data-wp-layout=redesign] #wpBulkWrapApply{min-height:44px}
+html[data-wp-layout=redesign] #wpBulkWrapStatus{flex-basis:100%;margin:0;font-size:13px}
+html[data-wp-layout=redesign] #wpBulkWrapStatus:empty{display:none}
+html[data-wp-layout=redesign] #slots{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:12px 0 20px;max-width:540px}
+html[data-wp-layout=redesign] #slots .slot{display:grid;place-items:center;aspect-ratio:1;min-height:0;width:auto;height:auto;border:1px solid #d0e6e3;background:#f3f8f7;border-radius:8px;font-size:clamp(10px,2.4vw,15px);color:#607c89}
+html[data-wp-layout=redesign] #slots .slot.filled{background:#d2f8e6;border-color:#66cdbb}
+html[data-wp-layout=redesign] #slots .slot.filler{background:#fff5c9;border-color:#efd477}
+@media(max-width:760px){html[data-wp-layout=redesign] .browseTabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}html[data-wp-layout=redesign] .wpBrowseGrid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-wp-layout=redesign] .wpFeaturedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-wp-layout=redesign] .wpHomeHero{padding:20px}html[data-wp-layout=redesign] main{padding:9px 10px 110px}}
+@media(max-width:460px){html[data-wp-layout=redesign] header .inner{padding-right:0}html[data-wp-layout=redesign] header p{max-width:195px;font-size:12px}html[data-wp-layout=redesign] .wpLayoutSwitch{font-size:11px;top:7px;padding:5px 8px}html[data-wp-layout=redesign] .wpHomeSearch{grid-template-columns:minmax(0,1fr) 110px}html[data-wp-layout=redesign] .wpHomeSearch button{grid-column:1/-1}html[data-wp-layout=redesign] .wpQuickHelp{gap:6px}html[data-wp-layout=redesign] .wpQuickHelp .wpSupport{min-width:135px}html[data-wp-layout=redesign] .browseTab{font-size:12px}html[data-wp-layout=redesign] .wpBrowseGrid button{min-height:76px;font-size:12px}html[data-wp-layout=redesign] .wpFeaturedCard strong{font-size:12px;padding:9px}}
+</style></head><body><header><div class="inner"><h1>🌙 WishPort</h1><p>Your pocketful of magic · ACNH Order Builder</p><span class="releaseTag">✨ Expanded variation catalog · Nov 11</span><span class="heroTag">💜 Browse, filter and order · 40-slot pocket · $order</span><a class="wpLayoutSwitch" id="wpLayoutSwitch" href="?layout=classic">Classic layout</a></div></header><main>
 <section class="panel wpWelcome" aria-label="Welcome to WishPort">
   <strong>💜 Welcome to WishPort!</strong>
   <ol class="quickOrderSteps" aria-label="Order in three steps">
@@ -98,6 +166,7 @@
 </section>
 
 <nav class="browseTabs" aria-label="WishPort browsing modes">
+<button class="browseTab wpV2Only" data-tab="home" aria-selected="false">🏠 Home</button>
 <button class="browseTab active" data-tab="database" aria-selected="true">🔎 Database</button>
 <button class="browseTab" data-tab="collections" aria-selected="false">🧺 Collections</button>
 <button class="browseTab" data-tab="lawnKits" aria-selected="false">🌱 Villager Lawn Kits</button>
@@ -105,6 +174,7 @@
 <button class="browseTab" data-tab="plots" aria-selected="false">🏡 Starter Plots</button>
 <button class="browseTab" data-tab="villagers" aria-selected="false">🏡 Villagers</button>
 </nav>
+<section id="homePanel" class="browsePanel wpV2Only" hidden><div class="wpHomeHero"><h2>Build your perfect pocket.</h2><p>Find items, discover collections, or invite a villager to your island.</p><form class="wpHomeSearch" id="wpHomeSearch"><input type="search" id="wpHomeQuery" placeholder="What are you looking for?" aria-label="Search WishPort"><select id="wpHomeType" aria-label="Search in"><option value="database">Items</option><option value="collections">Collections</option><option value="villagers">Villagers</option></select><button class="cta" type="submit">Search</button></form></div><div class="wpHomeHeading"><h2>Browse WishPort</h2></div><div class="wpBrowseGrid"><button type="button" data-wp-go="database"><span aria-hidden="true">🔎</span>Items</button><button type="button" data-wp-go="collections"><span aria-hidden="true">🧺</span>Collections</button><button type="button" data-wp-go="themes"><span aria-hidden="true">🌿</span>Island themes</button><button type="button" data-wp-go="lawnKits"><span aria-hidden="true">🌷</span>Lawn kits</button><button type="button" data-wp-go="plots"><span aria-hidden="true">🏡</span>Starter plots</button><button type="button" data-wp-go="villagers"><span aria-hidden="true">🐻</span>Villagers</button></div><div class="wpHomeHeading"><h2>Featured collections</h2><button class="secondary" type="button" data-wp-go="collections">View all</button></div><div class="wpFeaturedGrid"><button class="wpFeaturedCard" type="button" data-wp-featured="White Ranch Kitchen"><img src="collection-covers/white-ranch-kitchen.webp" alt="White Ranch Kitchen" loading="lazy"><strong>White Ranch Kitchen</strong></button><button class="wpFeaturedCard" type="button" data-wp-featured="Magic Study"><img src="collection-covers/magic-study.webp" alt="Magic Study" loading="lazy"><strong>Magic Study</strong></button><button class="wpFeaturedCard" type="button" data-wp-featured="Zen Resting Place Collection"><img src="collection-covers/imported/018.webp" alt="Zen Resting Place Collection" loading="lazy"><strong>Zen Resting Place Collection</strong></button></div></section>
 <section id="databasePanel" class="browsePanel">
   <div class="explorerIntro"><strong>✨ WishPort Item Explorer</strong><span>Find your favorites, choose a variation, and build your perfect pocket.</span></div>
   <div class="explorerToolbar">
@@ -112,7 +182,7 @@
     <button type="button" class="explorerCartButton" id="explorerCart" aria-label="Open shopping cart">🛒 <span id="explorerCartCount">0 / 40</span></button>
   </div>
   <div class="pills" id="pills" hidden aria-hidden="true"></div>
-  <details class="wpFilterDisclosure" id="wishportFilters" open>
+  <div class="wpV2Only wpModeRow"><div class="wpModeToggle" aria-label="Item listings"><button type="button" id="wpGroupMode" aria-pressed="true">One per item</button><button type="button" id="wpAllMode" aria-pressed="false">All variations</button></div><span>Choose a color on each item card.</span></div><details class="wpFilterDisclosure" id="wishportFilters" open>
     <summary><span>⚙️ Refine your search</span><span class="wpFilterHint">Category · Theme · Series · Color <span aria-hidden="true">▾</span></span></summary>
   <div class="explorerFilterPanel">
     <label class="toggle variationsToggle"><span><strong>Hide variations</strong><small>Show fewer color choices in search results</small></span><input type="checkbox" id="hideVariants"></label>
@@ -189,7 +259,7 @@
 <option value="other">Other Sets</option>
 </select>
 </div>
-<p id="collectionResults" class="hint" role="status"></p>
+<div class="wpV2Only wpCollectionControls"><label>Sort <select id="wpCollectionSort"><option value="original">Default order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label><label><input id="wpCollectionFavorites" type="checkbox"> Favorites only</label></div><p id="collectionResults" class="hint" role="status"></p>
 <div class="collectionGrid" id="collectionsGrid"></div>
 </section>
 <section id="lawnKitsPanel" class="browsePanel" hidden>
@@ -225,7 +295,7 @@
 </section></main><section id="cartModal" class="cartPage" hidden aria-label="WishPort order cart"><div class="cartPageInner"><div class="cartPageHead"><button class="secondary" id="backShopping" type="button">← Back to items</button><h2>POCKET<br>INVENTORY</h2></div>
 <div class="cartOverview"><strong id="cartCount">Items 0/40</strong><strong id="villagerCount">Villager requested 0/1</strong></div><div class="cartLinkRow"><button class="cta" type="button" id="addMoreCart">+ Add more items</button><button class="secondary" type="button" id="addVillagerCart">+ Add a villager</button></div>
 <div class="cartProgress"><div id="cartProgressBar"></div></div>
-<h3 class="cartSectionTitle">REQUESTED ITEMS</h3><button class="secondary" type="button" id="clearItems" style="margin-bottom:10px;min-height:44px">Clear All Items</button><div id="cartList" class="requestedCards"></div><div id="slots" class="slots" hidden style="display:none !important" aria-hidden="true"></div><h3 class="cartSectionTitle">REQUESTED VILLAGER</h3><div id="cartVillager" class="cartVillager"></div>
+<h3 class="cartSectionTitle">REQUESTED ITEMS</h3><button class="secondary" type="button" id="clearItems" style="margin-bottom:10px;min-height:44px">Clear All Items</button><div class="wpV2Only wpBulkWrap"><label>Gift wrap eligible items<select id="wpBulkWrapColor"><option value="">Unwrapped</option><option value="random">Random colors</option><option value="0">Yellow</option><option value="1">Pink</option><option value="2">Orange</option><option value="3">Light Green</option><option value="4">Green</option><option value="5">Mint</option><option value="6">Light Blue</option><option value="7">Purple</option><option value="8">Navy</option><option value="9">Blue</option><option value="10">White</option><option value="11">Red</option><option value="12">Gold</option><option value="13">Brown</option><option value="14">Gray</option><option value="15">Black</option><option value="16">Festive</option></select></label><button class="secondary" type="button" id="wpBulkWrapApply">Apply to all eligible items</button><p id="wpBulkWrapStatus" role="status"></p></div><div id="cartList" class="requestedCards"></div><div id="slots" class="slots" hidden style="display:none !important" aria-hidden="true"></div><h3 class="cartSectionTitle">REQUESTED VILLAGER</h3><div id="cartVillager" class="cartVillager"></div>
 <div id="remainingOptions" class="fillOptions" role="group" aria-label="Unused pocket slots">
 <h3 id="remainingHeading">Unused pocket slots</h3>
 <label><input type="radio" name="fill" value="default" checked><span><strong>Default bot behavior</strong><small>Leave extra slots unchanged; SysBot determines how to fill the order.</small></span></label>
@@ -254,7 +324,7 @@
 <script src="collection-expansion.js?v=20261206-screenshot-collections"></script>
 <script src="diy-recipe-collections.js?v=1"></script>
 <script src="wishport-rooms.js?v=238"></script>
-<script src="app-wishport-20261113.js?v=20261217-audit-v1"></script>
+<script>(function(){const d=document.documentElement,by=id=>document.getElementById(id),on=d.dataset.wpLayout==='redesign',link=by('wpLayoutSwitch');if(!on){link.textContent='Try the new layout';link.href='./';return;}by('hideVariants').checked=true;by('showVariants').checked=false;by('wishportFilters').open=false;const label=by('hideVariants').closest('label');label.querySelector('strong').textContent='Group color variations';label.querySelector('small').textContent='One item card with a color selector';const nav=document.querySelector('.browseTabs'),help=document.createElement('div');help.className='wpQuickHelp';nav.parentNode.prepend(nav);nav.after(help);help.append(document.querySelector('.wpWelcome'),by('wishportSupport'));const slots=by('slots');slots.hidden=false;slots.removeAttribute('style');document.querySelector('.cartProgress').after(slots);})();</script><script src="app-wishport-20261113.js?v=20261219-pocket-isles-redesign-v1"></script><script>(function(){if(document.documentElement.dataset.wpLayout!=='redesign')return;const by=id=>document.getElementById(id),go=tab=>document.querySelector('.browseTabs [data-tab="'+tab+'"]').click(),input=(id,value)=>{const el=by(id);el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));},group=by('hideVariants');function mode(){by('wpGroupMode').setAttribute('aria-pressed',String(group.checked));by('wpAllMode').setAttribute('aria-pressed',String(!group.checked));}by('wpGroupMode').onclick=()=>{if(!group.checked)group.click();};by('wpAllMode').onclick=()=>{if(group.checked)group.click();};group.addEventListener('change',mode);by('resetFilters').addEventListener('click',mode);mode();document.querySelectorAll('[data-wp-go]').forEach(button=>button.addEventListener('click',()=>go(button.dataset.wpGo)));by('wpHomeSearch').addEventListener('submit',event=>{event.preventDefault();const tab=by('wpHomeType').value,query=by('wpHomeQuery').value.trim();go(tab);if(tab==='database')by('resetFilters').click();if(tab==='collections'){by('collectionCategory').value='all';by('wpCollectionFavorites').checked=false;}input({database:'search',collections:'collectionSearch',villagers:'villagerSearch'}[tab],query);});document.querySelectorAll('[data-wp-featured]').forEach(button=>button.addEventListener('click',()=>{go('collections');by('collectionCategory').value='all';by('wpCollectionFavorites').checked=false;input('collectionSearch',button.dataset.wpFeatured);}));})();</script>
 <style>
   button { touch-action: manipulation; }
   @media (pointer: coarse) {

@@ -164,8 +164,17 @@ function matchesEvent(item) {
  return (item.browseCategory === 'Recipes') === (eventType.value === 'recipes');
 }
 const normalizeSearch=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").toLowerCase();
+const wpRedesign=document.documentElement.dataset.wpLayout==='redesign';
+const wpVariants=new Map(),wpVariantChoice=new Map();
+const wpVariantKey=x=>x.name+'|'+categoryFor(x);
+function wpVariantPicker(x,i){
+ const group=wpRedesign&&$('hideVariants')?.checked?wpVariants.get(wpVariantKey(x)):null;
+ if(!group||group.length<2)return x.variationLabel?`<div class="variationCaption">${esc(x.variationLabel)}</div>`:'';
+ const labels=group.map(entry=>entry.variationLabel||'Standard');
+ return `<label class="wpVariantPicker"><span>Color / variation</span><select data-wp-variant="${i}" aria-label="Choose variation for ${esc(x.name)}">${group.map((entry,j)=>`<option value="${j}" ${entry===x?'selected':''}>${esc(labels[j]+(labels.filter(label=>label===labels[j]).length>1?' · '+entry.displayCode:'')+(disallowedOrderEntry(entry)?' (preview only)':''))}</option>`).join('')}</select></label>`;
+}
 function apply(){const q=normalizeSearch($('search').value.trim()),cat=$('category').value,v=$('version').value;
- filtered=items.filter(x=>{if(browsingEvents && !matchesEvent(x))return false;if(q&&!(normalizeSearch(x.name).includes(q)||normalizeSearch(categoryFor(x)).includes(q)||normalizeSearch(x.variationLabel).includes(q)))return false;if(cat&&cat.startsWith('group:')){const group=cat.slice(6);if(group==='Materials'&&categoryFor(x)!=='Materials')return false;if(group==='DIY Recipes'&&x.category!=='Recipes')return false;if(group==='Furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(group==='Clothing'&&!isClothing(x))return false;if(group==='3.0 items'&&x.version!=='3.0.0')return false;if(group==='Favorites'&&!fav.has(x.name+'|'+x.category))return false;}else if(cat&&categoryFor(x)!==cat)return false;if(v&&x.version!==v)return false;if(quick==='materials'&&categoryFor(x)!=='Materials')return false;if(quick==='3'&&x.version!=='3.0.0')return false;if(quick==='furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(quick==='clothing'&&!isClothing(x))return false;if(quick==='diy'&&x.category!=='Recipes')return false;if(quick==='favorites'&&!fav.has(x.name+'|'+x.category))return false;if(!hasFilter(filterData(x).t,$('themeSelect').value))return false;if(!hasFilter(filterData(x).s,$('seriesSelect').value))return false;if(!hasFilter(filterData(x).i,$('interactionSelect').value))return false;if(!hasFilter(filterData(x).c,$('colorSelect').value))return false;return true});if($('hideVariants')?.checked){const seen=new Set();filtered=filtered.filter(x=>{const key=x.name+'|'+categoryFor(x);if(seen.has(key))return false;seen.add(key);return true;});}const sort=$('sort').value;
+ filtered=items.filter(x=>{if(browsingEvents && !matchesEvent(x))return false;if(q&&!(normalizeSearch(x.name).includes(q)||normalizeSearch(categoryFor(x)).includes(q)||normalizeSearch(x.variationLabel).includes(q)))return false;if(cat&&cat.startsWith('group:')){const group=cat.slice(6);if(group==='Materials'&&categoryFor(x)!=='Materials')return false;if(group==='DIY Recipes'&&x.category!=='Recipes')return false;if(group==='Furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(group==='Clothing'&&!isClothing(x))return false;if(group==='3.0 items'&&x.version!=='3.0.0')return false;if(group==='Favorites'&&!fav.has(x.name+'|'+x.category))return false;}else if(cat&&categoryFor(x)!==cat)return false;if(v&&x.version!==v)return false;if(quick==='materials'&&categoryFor(x)!=='Materials')return false;if(quick==='3'&&x.version!=='3.0.0')return false;if(quick==='furniture'&&!['Housewares','Miscellaneous','Wall-mounted','Ceiling Decor'].includes(x.category))return false;if(quick==='clothing'&&!isClothing(x))return false;if(quick==='diy'&&x.category!=='Recipes')return false;if(quick==='favorites'&&!fav.has(x.name+'|'+x.category))return false;if(!hasFilter(filterData(x).t,$('themeSelect').value))return false;if(!hasFilter(filterData(x).s,$('seriesSelect').value))return false;if(!hasFilter(filterData(x).i,$('interactionSelect').value))return false;if(!hasFilter(filterData(x).c,$('colorSelect').value))return false;return true});wpVariants.clear();if($('hideVariants')?.checked){if(wpRedesign){for(const x of filtered){const key=wpVariantKey(x);if(!wpVariants.has(key))wpVariants.set(key,[]);wpVariants.get(key).push(x);}filtered=[...wpVariants].map(([key,group])=>group.includes(wpVariantChoice.get(key))?wpVariantChoice.get(key):group[0]);}else{const seen=new Set();filtered=filtered.filter(x=>{const key=x.name+'|'+categoryFor(x);if(seen.has(key))return false;seen.add(key);return true;});}}const sort=$('sort').value;
  if(sort!=='default'){
   filtered.sort((a,b)=>sort==='za'?b.name.localeCompare(a.name):a.name.localeCompare(b.name)||a.variationLabel.localeCompare(b.variationLabel));
  }render()}
@@ -197,7 +206,7 @@ function wishportQuantityNotice(item,previousCount,addedCount){
 }
 
 function refreshPocketCardUI(){render();$('qty').textContent=pocket.length}
-function render(){const limit=pageSize,max=Math.max(1,Math.ceil(filtered.length/limit));page=Math.min(page,max-1);$('summary').textContent=filtered.length.toLocaleString()+' matching listings · '+items.length.toLocaleString()+' variation listings ('+catalogNameCount.toLocaleString()+' item names)';$('currentPage').textContent='Page '+(page+1)+' of '+max;const slice=filtered.slice(page*limit,(page+1)*limit);$('grid').innerHTML=slice.length?slice.map((x,i)=>{let key=x.name+'|'+x.category,on=fav.has(key),count=selectedCardCount(x),selected=count>0;return `<article class="item ${selected?'wishSelected':''}"><div class="art picture" role="img" aria-label="${esc(x.name)} item picture">${x.image?`<img src="${esc(imageURL(x.image))}" data-original="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy" decoding="async" onerror="window.wishportImageError(this)"/>`: `<span class="noPhotoLabel">Image unavailable</span>`}${selected?`<span class="wishAddedBadge">✓ ADDED</span><div class="wishQtyOverlay"><button type="button" data-selected-minus="${i}" aria-label="Remove one ${esc(x.name)}">−</button><output aria-label="Selected quantity">${count}</output><button type="button" data-selected-plus="${i}" aria-label="Add another ${esc(x.name)}" ${pocket.length>=40?'disabled':''}>+</button></div>`:''}</div><h3>${esc(x.name)}</h3>${x.variationLabel?`<div class="variationCaption">${esc(x.variationLabel)}</div>`:''}<details class="itemDetails"><summary>Item details</summary><div class="meta">${esc(categoryFor(x))} · ID: ${esc(x.displayCode)}${x.version?.startsWith('3.')?' · <span class="version">✨ 3.0</span>':''}${$('showVariants').checked&&x.variants?.length?' · '+x.variants.slice(0,3).map(esc).join(', ')+(x.variants.length>3?'…':''):''}${isDIY(x)?(x.recipeStatus==='blocked'?' · ⛔ Unavailable':' · 📜 DIY card (verify with bot)'):''}</div></details>${stackSize(x)&&!selected?`<div class="stackPicker"><span class="stackHint">Full stacks · ${stackSize(x)} per slot</span><div class="stackStepper"><button type="button" data-stack-minus="${i}" aria-label="Fewer stacks of ${esc(x.name)}" ${selectedStacks(x)===1?'disabled':''}>−</button><output aria-label="Number of stacks">${selectedStacks(x)}</output><button type="button" data-stack-plus="${i}" aria-label="More stacks of ${esc(x.name)}" ${selectedStacks(x)>=40?'disabled':''}>+</button><small>${selectedStacks(x)*stackSize(x)} pieces · ${selectedStacks(x)} slots</small></div></div>`:''}<div class="bottom"><button class="add" data-add="${i}" ${selected?'hidden':''} ${x.recipeStatus==='blocked'||x.variantOrderSafe===false?'disabled title="This listing requires verified metadata before ordering"':''}>${x.recipeStatus==='blocked'||x.variantOrderSafe===false?'Preview only':'+ Add'}</button>${!x.variationLabel&&(x.variants?.length||x.patterns?.length)?`<button class="options" data-options="${i}" aria-label="Choose variation for ${esc(x.name)}">Options</button>`:""}<button class="fav ${on?'on':''}" data-fav="${i}" aria-label="Favorite ${esc(x.name)}">${on?'♥':'♡'}</button></div></article>`}).join(''):'<div class="empty">No matching items. Try a different search.</div>';$('pages').innerHTML=filtered.length>pageSize?`<button class="secondary" id="first" ${page===0?'disabled':''} aria-label="First page">«</button><button class="secondary" id="prev" ${page===0?'disabled':''} aria-label="Previous page">‹</button><span class="status">${page+1} / ${max}</span><button class="secondary" id="next" ${page+1>=max?'disabled':''} aria-label="Next page">›</button><button class="secondary" id="last" ${page+1>=max?'disabled':''} aria-label="Last page">»</button>`:'';$('pagesTop').innerHTML=$('pages').innerHTML.replace(/id="(first|prev|next|last)"/g,(_,id)=>'id="'+id+'Top"');
+function render(){const limit=pageSize,max=Math.max(1,Math.ceil(filtered.length/limit));page=Math.min(page,max-1);$('summary').textContent=filtered.length.toLocaleString()+' matching listings · '+items.length.toLocaleString()+' variation listings ('+catalogNameCount.toLocaleString()+' item names)';$('currentPage').textContent='Page '+(page+1)+' of '+max;const slice=filtered.slice(page*limit,(page+1)*limit);$('grid').innerHTML=slice.length?slice.map((x,i)=>{let key=x.name+'|'+x.category,on=fav.has(key),count=selectedCardCount(x),selected=count>0;return `<article class="item ${selected?'wishSelected':''}"><div class="art picture" role="img" aria-label="${esc(x.name)} item picture">${x.image?`<img src="${esc(imageURL(x.image))}" data-original="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy" decoding="async" onerror="window.wishportImageError(this)"/>`: `<span class="noPhotoLabel">Image unavailable</span>`}${selected?`<span class="wishAddedBadge">✓ ADDED</span><div class="wishQtyOverlay"><button type="button" data-selected-minus="${i}" aria-label="Remove one ${esc(x.name)}">−</button><output aria-label="Selected quantity">${count}</output><button type="button" data-selected-plus="${i}" aria-label="Add another ${esc(x.name)}" ${pocket.length>=40?'disabled':''}>+</button></div>`:''}</div><h3>${esc(x.name)}</h3>${wpVariantPicker(x,i)}<details class="itemDetails"><summary>Item details</summary><div class="meta">${esc(categoryFor(x))} · ID: ${esc(x.displayCode)}${x.version?.startsWith('3.')?' · <span class="version">✨ 3.0</span>':''}${$('showVariants').checked&&x.variants?.length?' · '+x.variants.slice(0,3).map(esc).join(', ')+(x.variants.length>3?'…':''):''}${isDIY(x)?(x.recipeStatus==='blocked'?' · ⛔ Unavailable':' · 📜 DIY card (verify with bot)'):''}</div></details>${stackSize(x)&&!selected?`<div class="stackPicker"><span class="stackHint">Full stacks · ${stackSize(x)} per slot</span><div class="stackStepper"><button type="button" data-stack-minus="${i}" aria-label="Fewer stacks of ${esc(x.name)}" ${selectedStacks(x)===1?'disabled':''}>−</button><output aria-label="Number of stacks">${selectedStacks(x)}</output><button type="button" data-stack-plus="${i}" aria-label="More stacks of ${esc(x.name)}" ${selectedStacks(x)>=40?'disabled':''}>+</button><small>${selectedStacks(x)*stackSize(x)} pieces · ${selectedStacks(x)} slots</small></div></div>`:''}<div class="bottom"><button class="add" data-add="${i}" ${selected?'hidden':''} ${x.recipeStatus==='blocked'||x.variantOrderSafe===false?'disabled title="This listing requires verified metadata before ordering"':''}>${x.recipeStatus==='blocked'||x.variantOrderSafe===false?'Preview only':'+ Add'}</button>${!x.variationLabel&&(x.variants?.length||x.patterns?.length)?`<button class="options" data-options="${i}" aria-label="Choose variation for ${esc(x.name)}">Options</button>`:""}<button class="fav ${on?'on':''}" data-fav="${i}" aria-label="Favorite ${esc(x.name)}">${on?'♥':'♡'}</button></div></article>`}).join(''):'<div class="empty">No matching items. Try a different search.</div>';$('pages').innerHTML=filtered.length>pageSize?`<button class="secondary" id="first" ${page===0?'disabled':''} aria-label="First page">«</button><button class="secondary" id="prev" ${page===0?'disabled':''} aria-label="Previous page">‹</button><span class="status">${page+1} / ${max}</span><button class="secondary" id="next" ${page+1>=max?'disabled':''} aria-label="Next page">›</button><button class="secondary" id="last" ${page+1>=max?'disabled':''} aria-label="Last page">»</button>`:'';$('pagesTop').innerHTML=$('pages').innerHTML.replace(/id="(first|prev|next|last)"/g,(_,id)=>'id="'+id+'Top"');
 for(const suffix of ['', 'Top']){
  for(const [id, toPage] of [['first',()=>0],['prev',()=>page-1],['next',()=>page+1],['last',()=>max-1]]){
   const button=$(id+suffix);
@@ -219,6 +228,13 @@ function renderAtPageControl(button, update){
  if(restoreFocus && nextButton && !nextButton.disabled)nextButton.focus({preventScroll:true});
  window.scrollBy({top:controls.getBoundingClientRect().top-top,behavior:'instant'});
 }
+$('grid').addEventListener('change',e=>{
+ const picker=e.target.closest('select[data-wp-variant]');if(!wpRedesign||!picker)return;
+ const i=Number(picker.dataset.wpVariant),pos=page*pageSize+i,item=filtered[pos];if(!item)return;
+ const group=wpVariants.get(wpVariantKey(item)),next=group?.[Number(picker.value)];if(!next)return;
+ wpVariantChoice.set(wpVariantKey(item),next);filtered[pos]=next;render();
+ $('grid').querySelector('select[data-wp-variant="'+i+'"]')?.focus({preventScroll:true});
+});
 $('grid').onclick=e=>{const selectedButton=e.target.closest('[data-selected-plus],[data-selected-minus]');
  if(selectedButton){
   const ix=Number(selectedButton.dataset.selectedPlus??selectedButton.dataset.selectedMinus);
@@ -364,6 +380,17 @@ $('cartList').onchange=e=>{
  savePocket();
  cart();
 };
+if(wpRedesign&&$('wpBulkWrapApply')){
+ $('wpBulkWrapApply').onclick=()=>{
+  const raw=$('wpBulkWrapColor').value;
+  if(raw!==''&&raw!=='random'&&!giftColors[Number(raw)])return;
+  const eligible=pocket.filter(x=>canWrap(x)).length;
+  if(!eligible){$('wpBulkWrapStatus').textContent='No eligible items in this pocket can be gift wrapped.';return;}
+  pocket=pocket.map(item=>canWrap(item)?{...item,giftColor:raw===''?undefined:raw==='random'?Math.floor(Math.random()*giftColors.length):Number(raw)}:item);
+  savePocket();cart();
+  $('wpBulkWrapStatus').textContent=eligible+' eligible slots updated'+(pocket.length>eligible?'; '+(pocket.length-eligible)+' ineligible slots left unchanged.':'.');
+ };
+}
  $('backShopping').onclick=()=>hide('cartModal');$('addMoreCart').onclick=()=>{hide('cartModal');activateTab('database');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};$('addVillagerCart').onclick=()=>{hide('cartModal');activateTab('villagers');document.querySelector('.browseTabs').scrollIntoView({block:'start'})};// Order tools: named saved orders and direct copy with diagnostics.
 const copiedOrderMessage='Order copied. Send the command to Katrina, Mindy, Moriah, or Jules.';
 function showCopySuccess(){let n=document.getElementById('wishportCopySuccess');if(!n){n=document.createElement('div');n.id='wishportCopySuccess';n.setAttribute('role','status');n.setAttribute('aria-live','polite');n.style.cssText='position:fixed;z-index:999999;top:50%;left:50%;transform:translate(-50%,-50%);max-width:80vw;width:300px;padding:30px 22px;text-align:center;background:#fff;color:#2b2138;border:2px solid #d4b6ef;border-radius:20px;box-shadow:0 10px 60px #0009;font-weight:900;font-size:20px;line-height:1.5;letter-spacing:.10em;display:none';n.textContent=copiedOrderMessage;document.body.appendChild(n)}n.style.display='block';clearTimeout(window.wishportCopyTimer);window.wishportCopyTimer=setTimeout(()=>n.style.display='none',2800)}
@@ -410,7 +437,7 @@ $('backToOrder').onclick=()=>{$('reviewModal').hidden=true;document.body.style.o
 $('confirmCopy').onclick=async()=>{const txt=cmd();if(!txt||!makeCodes()||!pocket.length){$('reviewCopyMsg').textContent='Order failed validation. Return to the cart.';return}try{await navigator.clipboard.writeText(txt);$('backToOrder').click();finishOrderCopy()}catch(e){$('reviewCopyMsg').textContent='Copy was blocked by Safari. Return to cart and select the command text manually.';$('backToOrder').click();$('command').focus();$('command').select();}};
 
 
-extraFilterIds.forEach(id=>$(id).onchange=()=>{page=0;apply()});$('showVariants').onchange=()=>render();$('hideVariants').onchange=()=>{$('showVariants').checked=!$('hideVariants').checked;page=0;apply()};$('explorerCart').onclick=()=>{$('openCart').click()};$('pageSize').onchange=()=>{pageSize=Number($('pageSize').value)||50;page=0;render()};$('goPage').onclick=()=>renderAtPageControl($('goPage'),()=>{const max=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(max,Math.max(1,Math.trunc(Number($('jumpPage').value))||1))-1;render()});$('resetFilters').onclick=()=>{eventPicker.value='';eventType.value='';$('hideVariants').checked=false;$('showVariants').checked=true;extraFilterIds.forEach(id=>$(id).value='');$('search').value='';$('category').value='';$('version').value='';quick='all';$('pills').querySelectorAll('.pill').forEach((b,i)=>b.classList.toggle('active',i===0));page=0;apply()};
+extraFilterIds.forEach(id=>$(id).onchange=()=>{page=0;apply()});$('showVariants').onchange=()=>render();$('hideVariants').onchange=()=>{$('showVariants').checked=!$('hideVariants').checked;page=0;apply()};$('explorerCart').onclick=()=>{$('openCart').click()};$('pageSize').onchange=()=>{pageSize=Number($('pageSize').value)||50;page=0;render()};$('goPage').onclick=()=>renderAtPageControl($('goPage'),()=>{const max=Math.max(1,Math.ceil(filtered.length/pageSize));page=Math.min(max,Math.max(1,Math.trunc(Number($('jumpPage').value))||1))-1;render()});$('resetFilters').onclick=()=>{eventPicker.value='';eventType.value='';$('hideVariants').checked=wpRedesign;$('showVariants').checked=!wpRedesign;extraFilterIds.forEach(id=>$(id).value='');$('search').value='';$('category').value='';$('version').value='';quick='all';$('pills').querySelectorAll('.pill').forEach((b,i)=>b.classList.toggle('active',i===0));page=0;apply()};
 $('search').oninput=()=>{page=0;apply()};$('category').onchange=()=>{
  quick='all';$('pills').querySelectorAll('.pill').forEach((x,i)=>x.classList.toggle('active',i===0));
  // Keep the active search, version and advanced filters when choosing a category.
@@ -489,7 +516,7 @@ function activateTab(tab){
   $('resetFilters').click();
  }
  const panel = enteringEvents ? 'database' : tab;
-if(tab==='plots')plotForms.forEach(refreshPlotItems);if(tab==='database'&&filtered.length)render();tabs.forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});['database','collections','themes','lawnKits','categories','villagers','plots'].forEach(name=>$(name+'Panel').hidden=name!==panel);}
+if(tab==='plots')plotForms.forEach(refreshPlotItems);if(tab==='database'&&filtered.length)render();tabs.forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))});['database','collections','themes','lawnKits','categories','villagers','plots',...(wpRedesign?['home']:[])].forEach(name=>$(name+'Panel').hidden=name!==panel);}
 tabs.forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
 const catCounts=new Map();items.forEach(x=>catCounts.set(categoryFor(x),(catCounts.get(categoryFor(x))||0)+1));
 $('categoryGrid').innerHTML=[...catCounts.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([c,n])=>`<button class="categoryTile" data-cat="${esc(c)}"><span class="categorySymbol" aria-hidden="true">${esc(c.slice(0,1).toUpperCase())}</span><span class="categoryLabel">${esc(c)}</span><span class="categoryCount">${n.toLocaleString()} items</span></button>`).join('');
@@ -574,8 +601,15 @@ function coverMarkup(c){
   return '<div class="themeCover">'+previews.map(x=>`<img src="${esc(imageURL(x.image))}" data-original="${esc(x.image)}" onerror="window.wishportImageError(this)" alt="${esc(x.name)}" loading="lazy">`).join('')+'</div>';
  }
  return `<div class="collectionCover realRoomCover"><img src="${esc(c.cover)}" data-original="${esc(c.cover)}" onerror="window.wishportImageError(this)" loading="lazy" alt="${esc(c.name)} collection preview">${c.source?"":'<span class="roomPreviewBadge">ACTUAL ACNH ROOM</span>'}</div>`;}
+const wpCollectionFavorites=new Set();
+if(wpRedesign){try{const saved=JSON.parse(localStorage.getItem('wishport_collection_favorites')||'[]');if(Array.isArray(saved))saved.filter(x=>typeof x==='string').forEach(x=>wpCollectionFavorites.add(x));}catch(e){}}
+function wpCollectionStar(c){
+ if(!wpRedesign||c.group||lawnKitVillagers.has(c.id))return '';
+ const on=wpCollectionFavorites.has(c.name);
+ return `<button class="wpCollectionStar" type="button" data-wp-collection-fav="${c.id}" aria-pressed="${on}" aria-label="${on?'Remove favorite':'Favorite'} ${esc(c.name)}">${on?'♥':'♡'}</button>`;
+}
 function renderCollectionCards(found,emptyMessage){
- return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":c.recipeSet?"RECIPE CARDS":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':c.recipeSet?'View recipes':collectionTags.get(c.id)?.has('rooms')?'View room':collectionTags.get(c.id)?.has('outdoor')?'View build':'View set'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?("View "+Math.ceil(c.items.length/40)+" pockets"):"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
+ return found.length?found.map(c=>`<article class="collectionCard">${coverMarkup(c)}<div class="collectionBody"><h3>${esc(c.name)}</h3>${wpCollectionStar(c)}${c.source?'':`<p>${esc(c.group||'Original curated ACNH room collection')}</p>`}<div class="collectionFooter"><span class="countTag">${c.items.length} ${c.group?"ENTRIES":c.recipeSet?"RECIPE CARDS":"ITEMS"}</span><button class="collectionBtn" data-collection="${c.id}">${c.group?'View theme':lawnKitVillagers.has(c.id)?'View kit':c.recipeSet?'View recipes':collectionTags.get(c.id)?.has('rooms')?'View room':collectionTags.get(c.id)?.has('outdoor')?'View build':'View set'}</button></div>${c.group?'':`<button class="cta collectionAddQuick" data-add-collection="${c.id}">${c.source&&c.items.length>40?("View "+Math.ceil(c.items.length/40)+" pockets"):"Add collection"}</button>`}</div></article>`).join(''):`<p class="empty">${esc(emptyMessage)}</p>`;
 }
 
 // Keep one Collections card per room or bundle when multiple listings show the same build.
@@ -756,6 +790,11 @@ function renderCollections(themes){
   (category==='all' || collectionTags.get(collection.id)?.has(category)) &&
   normalizeSearch(collection.name+' '+(collection.group||'')).includes(q)
  );
+ if(wpRedesign&&!themes){
+  const sort=$('wpCollectionSort')?.value||'original';
+  if($('wpCollectionFavorites')?.checked){for(let i=found.length-1;i>=0;i--)if(!wpCollectionFavorites.has(found[i].name))found.splice(i,1);}
+  if(sort==='az'||sort==='za')found.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'})*(sort==='za'?-1:1));
+ }
  $(themes?'themesGrid':'collectionsGrid').innerHTML=renderCollectionCards(found,themes?'No matching collections.':'No matches. Try a different search or choose All collections.');
  if(!themes){
   $('collectionResults').textContent=found.length+' '+(found.length===1?'collection':'collections');
@@ -847,6 +886,10 @@ function addPreset(c){
  savePocket();hide('collectionModal');cart();show('cartModal');
 }
 $('lawnKitsGrid').onclick=$('themesGrid').onclick=$('collectionsGrid').onclick=e=>{
+ const star=e.target.closest('[data-wp-collection-fav]');
+ if(wpRedesign&&star){const c=collections[Number(star.dataset.wpCollectionFav)];if(!c)return;if(wpCollectionFavorites.has(c.name))wpCollectionFavorites.delete(c.name);else wpCollectionFavorites.add(c.name);
+  try{localStorage.setItem('wishport_collection_favorites',JSON.stringify([...wpCollectionFavorites]));}catch(e){}
+  renderCollections(false);return;}
  const add=e.target.closest('[data-add-collection]');if(add){
   const collection=collections[+add.dataset.addCollection];
   if(!collection.source||collection.items.length<=40){addPreset(collection);return;}
@@ -898,6 +941,7 @@ $('collectionPreview').onclick=e=>{
  addDirect(visibleThemeItems[Number(b.dataset.themeItem)],b);
  $('themePocket').textContent=pocket.length+' / 40 slots used';
 };
+if(wpRedesign){if($('wpCollectionSort'))$('wpCollectionSort').onchange=()=>renderCollections(false);if($('wpCollectionFavorites'))$('wpCollectionFavorites').onchange=()=>renderCollections(false);}
 $('collectionSearch').oninput=()=>renderCollections(false);
 $('collectionCategory').onchange=()=>renderCollections(false);
 $('islandThemeSearch').oninput=()=>renderCollections(true);
@@ -947,5 +991,5 @@ $('qty').textContent=pocket.length;const updateExplorerCount=()=>{
  $('explorerCartCount').textContent=count+' / 40';
  $('openCart').textContent='View Order · '+count+'/40';
  $('pocketFull').textContent=full?'Pocket full':'';
-};updateExplorerCount();new MutationObserver(updateExplorerCount).observe($('qty'),{childList:true,characterData:true,subtree:true});apply();
+};updateExplorerCount();new MutationObserver(updateExplorerCount).observe($('qty'),{childList:true,characterData:true,subtree:true});apply();if(wpRedesign&&$('homePanel'))activateTab('home');
 })();
